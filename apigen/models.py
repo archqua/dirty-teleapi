@@ -345,6 +345,8 @@ class Api(BaseModel):
 
             import pydantic
             from pydantic import BaseModel, Field
+
+            from .dirty import assign_payloads
             """
         ).strip() + "\n\n")
         f.write('pydantic_majv = int(pydantic.__version__.split(".")[0])\n\n\n')
@@ -372,7 +374,7 @@ class Api(BaseModel):
 
         f.write("\n")
 
-        f.write("class Teleapi(Protocol):\n")
+        f.write("@assign_payloads\nclass Teleapi(Protocol):\n")
         for m in self.methods:
             m.gen(f)
 

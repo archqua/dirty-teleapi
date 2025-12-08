@@ -1,4 +1,8 @@
-# pure-teleapi
+# dirty-teleapi
+A fork of [pure-teleapi](https://github.com/AntonOvsyannikov/pure-teleapi).
+Dynamically creates pydantic models for method payloads on import.
+The rest of this README is from original repo and may not match this project.
+
 Pure declarative Telegram Bot API and implementation with Pydantic models 
 and Protocol-based API definitions (both sync and async) with neat typehints and docstrings, 
 generated directly from Telegram website docs, parser/generator is included.
