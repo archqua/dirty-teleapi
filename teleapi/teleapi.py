@@ -3,6 +3,8 @@ from typing import Any, List, Optional, Protocol, Union
 import pydantic
 from pydantic import BaseModel, Field
 
+from .dirty import assign_payloads
+
 pydantic_majv = int(pydantic.__version__.split(".")[0])
 
 
@@ -7908,6 +7910,7 @@ model_rebuild(CallbackGame)
 model_rebuild(GameHighScore)
 
 
+@assign_payloads
 class Teleapi(Protocol):
     def getUpdates(
             self,
@@ -7916,7 +7919,7 @@ class Teleapi(Protocol):
             limit: Optional[int] = None,
             timeout: Optional[int] = None,
             allowed_updates: Optional[List[str]] = None,
-    ) -> List['Update']:
+    ) -> List[Update]:
         """
         Use this method to receive incoming updates using long polling (wiki).
         Returns an Array of Update objects.
@@ -7949,7 +7952,7 @@ class Teleapi(Protocol):
             self,
             *,
             url: str,
-            certificate: Optional['InputFile'] = None,
+            certificate: Optional[InputFile] = None,
             ip_address: Optional[str] = None,
             max_connections: Optional[int] = None,
             allowed_updates: Optional[List[str]] = None,
@@ -8012,7 +8015,7 @@ class Teleapi(Protocol):
 
     def getWebhookInfo(
             self,
-    ) -> 'WebhookInfo':
+    ) -> WebhookInfo:
         """
         Use this method to get current webhook status. Requires no parameters.
         On success, returns a WebhookInfo object. If the bot is using
@@ -8022,7 +8025,7 @@ class Teleapi(Protocol):
 
     def getMe(
             self,
-    ) -> 'User':
+    ) -> User:
         """
         A simple method for testing your bot's authentication token. Requires
         no parameters. Returns basic information about the bot in form of a
@@ -8066,16 +8069,16 @@ class Teleapi(Protocol):
             message_thread_id: Optional[int] = None,
             direct_messages_topic_id: Optional[int] = None,
             parse_mode: Optional[str] = None,
-            entities: Optional[List['MessageEntity']] = None,
-            link_preview_options: Optional['LinkPreviewOptions'] = None,
+            entities: Optional[List[MessageEntity]] = None,
+            link_preview_options: Optional[LinkPreviewOptions] = None,
             disable_notification: Optional[bool] = None,
             protect_content: Optional[bool] = None,
             allow_paid_broadcast: Optional[bool] = None,
             message_effect_id: Optional[str] = None,
-            suggested_post_parameters: Optional['SuggestedPostParameters'] = None,
-            reply_parameters: Optional['ReplyParameters'] = None,
-            reply_markup: Optional[Union['InlineKeyboardMarkup', 'ReplyKeyboardMarkup', 'ReplyKeyboardRemove', 'ForceReply']] = None,
-    ) -> 'Message':
+            suggested_post_parameters: Optional[SuggestedPostParameters] = None,
+            reply_parameters: Optional[ReplyParameters] = None,
+            reply_markup: Optional[Union[InlineKeyboardMarkup, ReplyKeyboardMarkup, ReplyKeyboardRemove, ForceReply]] = None,
+    ) -> Message:
         """
         Use this method to send text messages. On success, the sent Message is
         returned.
@@ -8125,8 +8128,8 @@ class Teleapi(Protocol):
             video_start_timestamp: Optional[int] = None,
             disable_notification: Optional[bool] = None,
             protect_content: Optional[bool] = None,
-            suggested_post_parameters: Optional['SuggestedPostParameters'] = None,
-    ) -> 'Message':
+            suggested_post_parameters: Optional[SuggestedPostParameters] = None,
+    ) -> Message:
         """
         Use this method to forward messages of any kind. Service messages and
         messages with protected content can't be forwarded. On success, the
@@ -8162,7 +8165,7 @@ class Teleapi(Protocol):
             direct_messages_topic_id: Optional[int] = None,
             disable_notification: Optional[bool] = None,
             protect_content: Optional[bool] = None,
-    ) -> List['MessageId']:
+    ) -> List[MessageId]:
         """
         Use this method to forward multiple messages of any kind. If some of
         the specified messages can't be found or forwarded, they are skipped.
@@ -8200,15 +8203,15 @@ class Teleapi(Protocol):
             video_start_timestamp: Optional[int] = None,
             caption: Optional[str] = None,
             parse_mode: Optional[str] = None,
-            caption_entities: Optional[List['MessageEntity']] = None,
+            caption_entities: Optional[List[MessageEntity]] = None,
             show_caption_above_media: Optional[bool] = None,
             disable_notification: Optional[bool] = None,
             protect_content: Optional[bool] = None,
             allow_paid_broadcast: Optional[bool] = None,
-            suggested_post_parameters: Optional['SuggestedPostParameters'] = None,
-            reply_parameters: Optional['ReplyParameters'] = None,
-            reply_markup: Optional[Union['InlineKeyboardMarkup', 'ReplyKeyboardMarkup', 'ReplyKeyboardRemove', 'ForceReply']] = None,
-    ) -> 'MessageId':
+            suggested_post_parameters: Optional[SuggestedPostParameters] = None,
+            reply_parameters: Optional[ReplyParameters] = None,
+            reply_markup: Optional[Union[InlineKeyboardMarkup, ReplyKeyboardMarkup, ReplyKeyboardRemove, ForceReply]] = None,
+    ) -> MessageId:
         """
         Use this method to copy messages of any kind. Service messages, paid
         media messages, giveaway messages, giveaway winners messages, and
@@ -8264,7 +8267,7 @@ class Teleapi(Protocol):
             disable_notification: Optional[bool] = None,
             protect_content: Optional[bool] = None,
             remove_caption: Optional[bool] = None,
-    ) -> List['MessageId']:
+    ) -> List[MessageId]:
         """
         Use this method to copy messages of any kind. If some of the specified
         messages can't be found or copied, they are skipped. Service messages,
@@ -8298,23 +8301,23 @@ class Teleapi(Protocol):
             self,
             *,
             chat_id: Union[int, str],
-            photo: Union['InputFile', str],
+            photo: Union[InputFile, str],
             business_connection_id: Optional[str] = None,
             message_thread_id: Optional[int] = None,
             direct_messages_topic_id: Optional[int] = None,
             caption: Optional[str] = None,
             parse_mode: Optional[str] = None,
-            caption_entities: Optional[List['MessageEntity']] = None,
+            caption_entities: Optional[List[MessageEntity]] = None,
             show_caption_above_media: Optional[bool] = None,
             has_spoiler: Optional[bool] = None,
             disable_notification: Optional[bool] = None,
             protect_content: Optional[bool] = None,
             allow_paid_broadcast: Optional[bool] = None,
             message_effect_id: Optional[str] = None,
-            suggested_post_parameters: Optional['SuggestedPostParameters'] = None,
-            reply_parameters: Optional['ReplyParameters'] = None,
-            reply_markup: Optional[Union['InlineKeyboardMarkup', 'ReplyKeyboardMarkup', 'ReplyKeyboardRemove', 'ForceReply']] = None,
-    ) -> 'Message':
+            suggested_post_parameters: Optional[SuggestedPostParameters] = None,
+            reply_parameters: Optional[ReplyParameters] = None,
+            reply_markup: Optional[Union[InlineKeyboardMarkup, ReplyKeyboardMarkup, ReplyKeyboardRemove, ForceReply]] = None,
+    ) -> Message:
         """
         Use this method to send photos. On success, the sent Message is
         returned.
@@ -8364,25 +8367,25 @@ class Teleapi(Protocol):
             self,
             *,
             chat_id: Union[int, str],
-            audio: Union['InputFile', str],
+            audio: Union[InputFile, str],
             business_connection_id: Optional[str] = None,
             message_thread_id: Optional[int] = None,
             direct_messages_topic_id: Optional[int] = None,
             caption: Optional[str] = None,
             parse_mode: Optional[str] = None,
-            caption_entities: Optional[List['MessageEntity']] = None,
+            caption_entities: Optional[List[MessageEntity]] = None,
             duration: Optional[int] = None,
             performer: Optional[str] = None,
             title: Optional[str] = None,
-            thumbnail: Optional[Union['InputFile', str]] = None,
+            thumbnail: Optional[Union[InputFile, str]] = None,
             disable_notification: Optional[bool] = None,
             protect_content: Optional[bool] = None,
             allow_paid_broadcast: Optional[bool] = None,
             message_effect_id: Optional[str] = None,
-            suggested_post_parameters: Optional['SuggestedPostParameters'] = None,
-            reply_parameters: Optional['ReplyParameters'] = None,
-            reply_markup: Optional[Union['InlineKeyboardMarkup', 'ReplyKeyboardMarkup', 'ReplyKeyboardRemove', 'ForceReply']] = None,
-    ) -> 'Message':
+            suggested_post_parameters: Optional[SuggestedPostParameters] = None,
+            reply_parameters: Optional[ReplyParameters] = None,
+            reply_markup: Optional[Union[InlineKeyboardMarkup, ReplyKeyboardMarkup, ReplyKeyboardRemove, ForceReply]] = None,
+    ) -> Message:
         """
         Use this method to send audio files, if you want Telegram clients to
         display them in the music player. Your audio must be in the .MP3 or
@@ -8444,23 +8447,23 @@ class Teleapi(Protocol):
             self,
             *,
             chat_id: Union[int, str],
-            document: Union['InputFile', str],
+            document: Union[InputFile, str],
             business_connection_id: Optional[str] = None,
             message_thread_id: Optional[int] = None,
             direct_messages_topic_id: Optional[int] = None,
-            thumbnail: Optional[Union['InputFile', str]] = None,
+            thumbnail: Optional[Union[InputFile, str]] = None,
             caption: Optional[str] = None,
             parse_mode: Optional[str] = None,
-            caption_entities: Optional[List['MessageEntity']] = None,
+            caption_entities: Optional[List[MessageEntity]] = None,
             disable_content_type_detection: Optional[bool] = None,
             disable_notification: Optional[bool] = None,
             protect_content: Optional[bool] = None,
             allow_paid_broadcast: Optional[bool] = None,
             message_effect_id: Optional[str] = None,
-            suggested_post_parameters: Optional['SuggestedPostParameters'] = None,
-            reply_parameters: Optional['ReplyParameters'] = None,
-            reply_markup: Optional[Union['InlineKeyboardMarkup', 'ReplyKeyboardMarkup', 'ReplyKeyboardRemove', 'ForceReply']] = None,
-    ) -> 'Message':
+            suggested_post_parameters: Optional[SuggestedPostParameters] = None,
+            reply_parameters: Optional[ReplyParameters] = None,
+            reply_markup: Optional[Union[InlineKeyboardMarkup, ReplyKeyboardMarkup, ReplyKeyboardRemove, ForceReply]] = None,
+    ) -> Message:
         """
         Use this method to send general files. On success, the sent Message is
         returned. Bots can currently send files of any type of up to 50 MB in
@@ -8517,19 +8520,19 @@ class Teleapi(Protocol):
             self,
             *,
             chat_id: Union[int, str],
-            video: Union['InputFile', str],
+            video: Union[InputFile, str],
             business_connection_id: Optional[str] = None,
             message_thread_id: Optional[int] = None,
             direct_messages_topic_id: Optional[int] = None,
             duration: Optional[int] = None,
             width: Optional[int] = None,
             height: Optional[int] = None,
-            thumbnail: Optional[Union['InputFile', str]] = None,
-            cover: Optional[Union['InputFile', str]] = None,
+            thumbnail: Optional[Union[InputFile, str]] = None,
+            cover: Optional[Union[InputFile, str]] = None,
             start_timestamp: Optional[int] = None,
             caption: Optional[str] = None,
             parse_mode: Optional[str] = None,
-            caption_entities: Optional[List['MessageEntity']] = None,
+            caption_entities: Optional[List[MessageEntity]] = None,
             show_caption_above_media: Optional[bool] = None,
             has_spoiler: Optional[bool] = None,
             supports_streaming: Optional[bool] = None,
@@ -8537,10 +8540,10 @@ class Teleapi(Protocol):
             protect_content: Optional[bool] = None,
             allow_paid_broadcast: Optional[bool] = None,
             message_effect_id: Optional[str] = None,
-            suggested_post_parameters: Optional['SuggestedPostParameters'] = None,
-            reply_parameters: Optional['ReplyParameters'] = None,
-            reply_markup: Optional[Union['InlineKeyboardMarkup', 'ReplyKeyboardMarkup', 'ReplyKeyboardRemove', 'ForceReply']] = None,
-    ) -> 'Message':
+            suggested_post_parameters: Optional[SuggestedPostParameters] = None,
+            reply_parameters: Optional[ReplyParameters] = None,
+            reply_markup: Optional[Union[InlineKeyboardMarkup, ReplyKeyboardMarkup, ReplyKeyboardRemove, ForceReply]] = None,
+    ) -> Message:
         """
         Use this method to send video files, Telegram clients support MPEG4
         videos (other formats may be sent as Document). On success, the sent
@@ -8609,27 +8612,27 @@ class Teleapi(Protocol):
             self,
             *,
             chat_id: Union[int, str],
-            animation: Union['InputFile', str],
+            animation: Union[InputFile, str],
             business_connection_id: Optional[str] = None,
             message_thread_id: Optional[int] = None,
             direct_messages_topic_id: Optional[int] = None,
             duration: Optional[int] = None,
             width: Optional[int] = None,
             height: Optional[int] = None,
-            thumbnail: Optional[Union['InputFile', str]] = None,
+            thumbnail: Optional[Union[InputFile, str]] = None,
             caption: Optional[str] = None,
             parse_mode: Optional[str] = None,
-            caption_entities: Optional[List['MessageEntity']] = None,
+            caption_entities: Optional[List[MessageEntity]] = None,
             show_caption_above_media: Optional[bool] = None,
             has_spoiler: Optional[bool] = None,
             disable_notification: Optional[bool] = None,
             protect_content: Optional[bool] = None,
             allow_paid_broadcast: Optional[bool] = None,
             message_effect_id: Optional[str] = None,
-            suggested_post_parameters: Optional['SuggestedPostParameters'] = None,
-            reply_parameters: Optional['ReplyParameters'] = None,
-            reply_markup: Optional[Union['InlineKeyboardMarkup', 'ReplyKeyboardMarkup', 'ReplyKeyboardRemove', 'ForceReply']] = None,
-    ) -> 'Message':
+            suggested_post_parameters: Optional[SuggestedPostParameters] = None,
+            reply_parameters: Optional[ReplyParameters] = None,
+            reply_markup: Optional[Union[InlineKeyboardMarkup, ReplyKeyboardMarkup, ReplyKeyboardRemove, ForceReply]] = None,
+    ) -> Message:
         """
         Use this method to send animation files (GIF or H.264/MPEG-4 AVC video
         without sound). On success, the sent Message is returned. Bots can
@@ -8692,22 +8695,22 @@ class Teleapi(Protocol):
             self,
             *,
             chat_id: Union[int, str],
-            voice: Union['InputFile', str],
+            voice: Union[InputFile, str],
             business_connection_id: Optional[str] = None,
             message_thread_id: Optional[int] = None,
             direct_messages_topic_id: Optional[int] = None,
             caption: Optional[str] = None,
             parse_mode: Optional[str] = None,
-            caption_entities: Optional[List['MessageEntity']] = None,
+            caption_entities: Optional[List[MessageEntity]] = None,
             duration: Optional[int] = None,
             disable_notification: Optional[bool] = None,
             protect_content: Optional[bool] = None,
             allow_paid_broadcast: Optional[bool] = None,
             message_effect_id: Optional[str] = None,
-            suggested_post_parameters: Optional['SuggestedPostParameters'] = None,
-            reply_parameters: Optional['ReplyParameters'] = None,
-            reply_markup: Optional[Union['InlineKeyboardMarkup', 'ReplyKeyboardMarkup', 'ReplyKeyboardRemove', 'ForceReply']] = None,
-    ) -> 'Message':
+            suggested_post_parameters: Optional[SuggestedPostParameters] = None,
+            reply_parameters: Optional[ReplyParameters] = None,
+            reply_markup: Optional[Union[InlineKeyboardMarkup, ReplyKeyboardMarkup, ReplyKeyboardRemove, ForceReply]] = None,
+    ) -> Message:
         """
         Use this method to send audio files, if you want Telegram clients to
         display the file as a playable voice message. For this to work, your
@@ -8758,21 +8761,21 @@ class Teleapi(Protocol):
             self,
             *,
             chat_id: Union[int, str],
-            video_note: Union['InputFile', str],
+            video_note: Union[InputFile, str],
             business_connection_id: Optional[str] = None,
             message_thread_id: Optional[int] = None,
             direct_messages_topic_id: Optional[int] = None,
             duration: Optional[int] = None,
             length: Optional[int] = None,
-            thumbnail: Optional[Union['InputFile', str]] = None,
+            thumbnail: Optional[Union[InputFile, str]] = None,
             disable_notification: Optional[bool] = None,
             protect_content: Optional[bool] = None,
             allow_paid_broadcast: Optional[bool] = None,
             message_effect_id: Optional[str] = None,
-            suggested_post_parameters: Optional['SuggestedPostParameters'] = None,
-            reply_parameters: Optional['ReplyParameters'] = None,
-            reply_markup: Optional[Union['InlineKeyboardMarkup', 'ReplyKeyboardMarkup', 'ReplyKeyboardRemove', 'ForceReply']] = None,
-    ) -> 'Message':
+            suggested_post_parameters: Optional[SuggestedPostParameters] = None,
+            reply_parameters: Optional[ReplyParameters] = None,
+            reply_markup: Optional[Union[InlineKeyboardMarkup, ReplyKeyboardMarkup, ReplyKeyboardRemove, ForceReply]] = None,
+    ) -> Message:
         """
         As of v.4.0, Telegram clients support rounded square MPEG4 videos of
         up to 1 minute long. Use this method to send video messages. On
@@ -8824,22 +8827,22 @@ class Teleapi(Protocol):
             *,
             chat_id: Union[int, str],
             star_count: int,
-            media: List['InputPaidMedia'],
+            media: List[InputPaidMedia],
             business_connection_id: Optional[str] = None,
             message_thread_id: Optional[int] = None,
             direct_messages_topic_id: Optional[int] = None,
             payload: Optional[str] = None,
             caption: Optional[str] = None,
             parse_mode: Optional[str] = None,
-            caption_entities: Optional[List['MessageEntity']] = None,
+            caption_entities: Optional[List[MessageEntity]] = None,
             show_caption_above_media: Optional[bool] = None,
             disable_notification: Optional[bool] = None,
             protect_content: Optional[bool] = None,
             allow_paid_broadcast: Optional[bool] = None,
-            suggested_post_parameters: Optional['SuggestedPostParameters'] = None,
-            reply_parameters: Optional['ReplyParameters'] = None,
-            reply_markup: Optional[Union['InlineKeyboardMarkup', 'ReplyKeyboardMarkup', 'ReplyKeyboardRemove', 'ForceReply']] = None,
-    ) -> 'Message':
+            suggested_post_parameters: Optional[SuggestedPostParameters] = None,
+            reply_parameters: Optional[ReplyParameters] = None,
+            reply_markup: Optional[Union[InlineKeyboardMarkup, ReplyKeyboardMarkup, ReplyKeyboardRemove, ForceReply]] = None,
+    ) -> Message:
         """
         Use this method to send paid media. On success, the sent Message is
         returned.
@@ -8887,7 +8890,7 @@ class Teleapi(Protocol):
             self,
             *,
             chat_id: Union[int, str],
-            media: List['InputMediaAudio, InputMediaDocument, InputMediaPhoto and InputMediaVideo'],
+            media: List[Union[InputMediaAudio, InputMediaDocument, InputMediaPhoto, InputMediaVideo]],
             business_connection_id: Optional[str] = None,
             message_thread_id: Optional[int] = None,
             direct_messages_topic_id: Optional[int] = None,
@@ -8895,8 +8898,8 @@ class Teleapi(Protocol):
             protect_content: Optional[bool] = None,
             allow_paid_broadcast: Optional[bool] = None,
             message_effect_id: Optional[str] = None,
-            reply_parameters: Optional['ReplyParameters'] = None,
-    ) -> List['Message']:
+            reply_parameters: Optional[ReplyParameters] = None,
+    ) -> List[Message]:
         """
         Use this method to send a group of photos, videos, documents or audios
         as an album. Documents and audio files can be only grouped in an album
@@ -8942,10 +8945,10 @@ class Teleapi(Protocol):
             protect_content: Optional[bool] = None,
             allow_paid_broadcast: Optional[bool] = None,
             message_effect_id: Optional[str] = None,
-            suggested_post_parameters: Optional['SuggestedPostParameters'] = None,
-            reply_parameters: Optional['ReplyParameters'] = None,
-            reply_markup: Optional[Union['InlineKeyboardMarkup', 'ReplyKeyboardMarkup', 'ReplyKeyboardRemove', 'ForceReply']] = None,
-    ) -> 'Message':
+            suggested_post_parameters: Optional[SuggestedPostParameters] = None,
+            reply_parameters: Optional[ReplyParameters] = None,
+            reply_markup: Optional[Union[InlineKeyboardMarkup, ReplyKeyboardMarkup, ReplyKeyboardRemove, ForceReply]] = None,
+    ) -> Message:
         """
         Use this method to send point on the map. On success, the sent Message
         is returned.
@@ -9007,10 +9010,10 @@ class Teleapi(Protocol):
             protect_content: Optional[bool] = None,
             allow_paid_broadcast: Optional[bool] = None,
             message_effect_id: Optional[str] = None,
-            suggested_post_parameters: Optional['SuggestedPostParameters'] = None,
-            reply_parameters: Optional['ReplyParameters'] = None,
-            reply_markup: Optional[Union['InlineKeyboardMarkup', 'ReplyKeyboardMarkup', 'ReplyKeyboardRemove', 'ForceReply']] = None,
-    ) -> 'Message':
+            suggested_post_parameters: Optional[SuggestedPostParameters] = None,
+            reply_parameters: Optional[ReplyParameters] = None,
+            reply_markup: Optional[Union[InlineKeyboardMarkup, ReplyKeyboardMarkup, ReplyKeyboardRemove, ForceReply]] = None,
+    ) -> Message:
         """
         Use this method to send information about a venue. On success, the
         sent Message is returned.
@@ -9067,10 +9070,10 @@ class Teleapi(Protocol):
             protect_content: Optional[bool] = None,
             allow_paid_broadcast: Optional[bool] = None,
             message_effect_id: Optional[str] = None,
-            suggested_post_parameters: Optional['SuggestedPostParameters'] = None,
-            reply_parameters: Optional['ReplyParameters'] = None,
-            reply_markup: Optional[Union['InlineKeyboardMarkup', 'ReplyKeyboardMarkup', 'ReplyKeyboardRemove', 'ForceReply']] = None,
-    ) -> 'Message':
+            suggested_post_parameters: Optional[SuggestedPostParameters] = None,
+            reply_parameters: Optional[ReplyParameters] = None,
+            reply_markup: Optional[Union[InlineKeyboardMarkup, ReplyKeyboardMarkup, ReplyKeyboardRemove, ForceReply]] = None,
+    ) -> Message:
         """
         Use this method to send phone contacts. On success, the sent Message
         is returned.
@@ -9111,18 +9114,18 @@ class Teleapi(Protocol):
             *,
             chat_id: Union[int, str],
             question: str,
-            options: List['InputPollOption'],
+            options: List[InputPollOption],
             business_connection_id: Optional[str] = None,
             message_thread_id: Optional[int] = None,
             question_parse_mode: Optional[str] = None,
-            question_entities: Optional[List['MessageEntity']] = None,
+            question_entities: Optional[List[MessageEntity]] = None,
             is_anonymous: Optional[bool] = None,
             type: Optional[str] = None,  # noqa
             allows_multiple_answers: Optional[bool] = None,
             correct_option_id: Optional[int] = None,
             explanation: Optional[str] = None,
             explanation_parse_mode: Optional[str] = None,
-            explanation_entities: Optional[List['MessageEntity']] = None,
+            explanation_entities: Optional[List[MessageEntity]] = None,
             open_period: Optional[int] = None,
             close_date: Optional[int] = None,
             is_closed: Optional[bool] = None,
@@ -9130,9 +9133,9 @@ class Teleapi(Protocol):
             protect_content: Optional[bool] = None,
             allow_paid_broadcast: Optional[bool] = None,
             message_effect_id: Optional[str] = None,
-            reply_parameters: Optional['ReplyParameters'] = None,
-            reply_markup: Optional[Union['InlineKeyboardMarkup', 'ReplyKeyboardMarkup', 'ReplyKeyboardRemove', 'ForceReply']] = None,
-    ) -> 'Message':
+            reply_parameters: Optional[ReplyParameters] = None,
+            reply_markup: Optional[Union[InlineKeyboardMarkup, ReplyKeyboardMarkup, ReplyKeyboardRemove, ForceReply]] = None,
+    ) -> Message:
         """
         Use this method to send a native poll. On success, the sent Message is
         returned.
@@ -9190,13 +9193,13 @@ class Teleapi(Protocol):
             *,
             business_connection_id: str,
             chat_id: int,
-            checklist: 'InputChecklist',
+            checklist: InputChecklist,
             disable_notification: Optional[bool] = None,
             protect_content: Optional[bool] = None,
             message_effect_id: Optional[str] = None,
-            reply_parameters: Optional['ReplyParameters'] = None,
-            reply_markup: Optional['InlineKeyboardMarkup'] = None,
-    ) -> 'Message':
+            reply_parameters: Optional[ReplyParameters] = None,
+            reply_markup: Optional[InlineKeyboardMarkup] = None,
+    ) -> Message:
         """
         Use this method to send a checklist on behalf of a connected business
         account. On success, the sent Message is returned.
@@ -9226,10 +9229,10 @@ class Teleapi(Protocol):
             protect_content: Optional[bool] = None,
             allow_paid_broadcast: Optional[bool] = None,
             message_effect_id: Optional[str] = None,
-            suggested_post_parameters: Optional['SuggestedPostParameters'] = None,
-            reply_parameters: Optional['ReplyParameters'] = None,
-            reply_markup: Optional[Union['InlineKeyboardMarkup', 'ReplyKeyboardMarkup', 'ReplyKeyboardRemove', 'ForceReply']] = None,
-    ) -> 'Message':
+            suggested_post_parameters: Optional[SuggestedPostParameters] = None,
+            reply_parameters: Optional[ReplyParameters] = None,
+            reply_markup: Optional[Union[InlineKeyboardMarkup, ReplyKeyboardMarkup, ReplyKeyboardRemove, ForceReply]] = None,
+    ) -> Message:
         """
         Use this method to send an animated emoji that will display a random
         value. On success, the sent Message is returned.
@@ -9299,7 +9302,7 @@ class Teleapi(Protocol):
             *,
             chat_id: Union[int, str],
             message_id: int,
-            reaction: Optional[List['ReactionType']] = None,
+            reaction: Optional[List[ReactionType]] = None,
             is_big: Optional[bool] = None,
     ) -> bool:
         """
@@ -9329,7 +9332,7 @@ class Teleapi(Protocol):
             user_id: int,
             offset: Optional[int] = None,
             limit: Optional[int] = None,
-    ) -> 'UserProfilePhotos':
+    ) -> UserProfilePhotos:
         """
         Use this method to get a list of profile pictures for a user. Returns
         a UserProfilePhotos object.
@@ -9365,7 +9368,7 @@ class Teleapi(Protocol):
             self,
             *,
             file_id: str,
-    ) -> 'File':
+    ) -> File:
         """
         Use this method to get basic information about a file and prepare it
         for downloading. For the moment, bots can download files of up to 20MB
@@ -9439,7 +9442,7 @@ class Teleapi(Protocol):
             *,
             chat_id: Union[int, str],
             user_id: int,
-            permissions: 'ChatPermissions',
+            permissions: ChatPermissions,
             use_independent_chat_permissions: Optional[bool] = None,
             until_date: Optional[int] = None,
     ) -> bool:
@@ -9592,7 +9595,7 @@ class Teleapi(Protocol):
             self,
             *,
             chat_id: Union[int, str],
-            permissions: 'ChatPermissions',
+            permissions: ChatPermissions,
             use_independent_chat_permissions: Optional[bool] = None,
     ) -> bool:
         """
@@ -9638,7 +9641,7 @@ class Teleapi(Protocol):
             expire_date: Optional[int] = None,
             member_limit: Optional[int] = None,
             creates_join_request: Optional[bool] = None,
-    ) -> 'ChatInviteLink':
+    ) -> ChatInviteLink:
         """
         Use this method to create an additional invite link for a chat. The
         bot must be an administrator in the chat for this to work and must
@@ -9666,7 +9669,7 @@ class Teleapi(Protocol):
             expire_date: Optional[int] = None,
             member_limit: Optional[int] = None,
             creates_join_request: Optional[bool] = None,
-    ) -> 'ChatInviteLink':
+    ) -> ChatInviteLink:
         """
         Use this method to edit a non-primary invite link created by the bot.
         The bot must be an administrator in the chat for this to work and must
@@ -9692,7 +9695,7 @@ class Teleapi(Protocol):
             subscription_period: int,
             subscription_price: int,
             name: Optional[str] = None,
-    ) -> 'ChatInviteLink':
+    ) -> ChatInviteLink:
         """
         Use this method to create a subscription invite link for a channel
         chat. The bot must have the can_invite_users administrator rights. The
@@ -9716,7 +9719,7 @@ class Teleapi(Protocol):
             chat_id: Union[int, str],
             invite_link: str,
             name: Optional[str] = None,
-    ) -> 'ChatInviteLink':
+    ) -> ChatInviteLink:
         """
         Use this method to edit a subscription invite link created by the bot.
         The bot must have the can_invite_users administrator rights. Returns
@@ -9734,7 +9737,7 @@ class Teleapi(Protocol):
             *,
             chat_id: Union[int, str],
             invite_link: str,
-    ) -> 'ChatInviteLink':
+    ) -> ChatInviteLink:
         """
         Use this method to revoke an invite link created by the bot. If the
         primary link is revoked, a new link is automatically generated. The
@@ -9786,7 +9789,7 @@ class Teleapi(Protocol):
             self,
             *,
             chat_id: Union[int, str],
-            photo: 'InputFile',
+            photo: InputFile,
     ) -> bool:
         """
         Use this method to set a new profile photo for the chat. Photos can't
@@ -9942,7 +9945,7 @@ class Teleapi(Protocol):
             self,
             *,
             chat_id: Union[int, str],
-    ) -> 'ChatFullInfo':
+    ) -> ChatFullInfo:
         """
         Use this method to get up-to-date information about the chat. Returns
         a ChatFullInfo object on success.
@@ -9956,7 +9959,7 @@ class Teleapi(Protocol):
             self,
             *,
             chat_id: Union[int, str],
-    ) -> List['ChatMember']:
+    ) -> List[ChatMember]:
         """
         Use this method to get a list of administrators in a chat, which
         aren't bots. Returns an Array of ChatMember objects.
@@ -9985,7 +9988,7 @@ class Teleapi(Protocol):
             *,
             chat_id: Union[int, str],
             user_id: int,
-    ) -> 'ChatMember':
+    ) -> ChatMember:
         """
         Use this method to get information about a member of a chat. The
         method is only guaranteed to work for other users if the bot is an
@@ -10035,7 +10038,7 @@ class Teleapi(Protocol):
 
     def getForumTopicIconStickers(
             self,
-    ) -> List['Sticker']:
+    ) -> List[Sticker]:
         """
         Use this method to get custom emoji stickers, which can be used as a
         forum topic icon by any user. Requires no parameters. Returns an Array
@@ -10050,7 +10053,7 @@ class Teleapi(Protocol):
             name: str,
             icon_color: Optional[int] = None,
             icon_custom_emoji_id: Optional[str] = None,
-    ) -> 'ForumTopic':
+    ) -> ForumTopic:
         """
         Use this method to create a topic in a forum supergroup chat. The bot
         must be an administrator in the chat for this to work and must have
@@ -10301,7 +10304,7 @@ class Teleapi(Protocol):
             *,
             chat_id: Union[int, str],
             user_id: int,
-    ) -> 'UserChatBoosts':
+    ) -> UserChatBoosts:
         """
         Use this method to get the list of boosts added to a chat by a user.
         Requires administrator rights in the chat. Returns a UserChatBoosts
@@ -10317,7 +10320,7 @@ class Teleapi(Protocol):
             self,
             *,
             business_connection_id: str,
-    ) -> 'BusinessConnection':
+    ) -> BusinessConnection:
         """
         Use this method to get information about the connection of the bot
         with a business account. Returns a BusinessConnection object on
@@ -10330,8 +10333,8 @@ class Teleapi(Protocol):
     def setMyCommands(
             self,
             *,
-            commands: List['BotCommand'],
-            scope: Optional['BotCommandScope'] = None,
+            commands: List[BotCommand],
+            scope: Optional[BotCommandScope] = None,
             language_code: Optional[str] = None,
     ) -> bool:
         """
@@ -10351,7 +10354,7 @@ class Teleapi(Protocol):
     def deleteMyCommands(
             self,
             *,
-            scope: Optional['BotCommandScope'] = None,
+            scope: Optional[BotCommandScope] = None,
             language_code: Optional[str] = None,
     ) -> bool:
         """
@@ -10370,9 +10373,9 @@ class Teleapi(Protocol):
     def getMyCommands(
             self,
             *,
-            scope: Optional['BotCommandScope'] = None,
+            scope: Optional[BotCommandScope] = None,
             language_code: Optional[str] = None,
-    ) -> List['BotCommand']:
+    ) -> List[BotCommand]:
         """
         Use this method to get the current list of the bot's commands for the
         given scope and user language. Returns an Array of BotCommand objects.
@@ -10404,7 +10407,7 @@ class Teleapi(Protocol):
             self,
             *,
             language_code: Optional[str] = None,
-    ) -> 'BotName':
+    ) -> BotName:
         """
         Use this method to get the current bot name for the given user
         language. Returns BotName on success.
@@ -10435,7 +10438,7 @@ class Teleapi(Protocol):
             self,
             *,
             language_code: Optional[str] = None,
-    ) -> 'BotDescription':
+    ) -> BotDescription:
         """
         Use this method to get the current bot description for the given user
         language. Returns BotDescription on success.
@@ -10468,7 +10471,7 @@ class Teleapi(Protocol):
             self,
             *,
             language_code: Optional[str] = None,
-    ) -> 'BotShortDescription':
+    ) -> BotShortDescription:
         """
         Use this method to get the current bot short description for the given
         user language. Returns BotShortDescription on success.
@@ -10481,7 +10484,7 @@ class Teleapi(Protocol):
             self,
             *,
             chat_id: Optional[int] = None,
-            menu_button: Optional['MenuButton'] = None,
+            menu_button: Optional[MenuButton] = None,
     ) -> bool:
         """
         Use this method to change the bot's menu button in a private chat, or
@@ -10498,7 +10501,7 @@ class Teleapi(Protocol):
             self,
             *,
             chat_id: Optional[int] = None,
-    ) -> 'MenuButton':
+    ) -> MenuButton:
         """
         Use this method to get the current value of the bot's menu button in a
         private chat, or the default menu button. Returns MenuButton on
@@ -10512,7 +10515,7 @@ class Teleapi(Protocol):
     def setMyDefaultAdministratorRights(
             self,
             *,
-            rights: Optional['ChatAdministratorRights'] = None,
+            rights: Optional[ChatAdministratorRights] = None,
             for_channels: Optional[bool] = None,
     ) -> bool:
         """
@@ -10533,7 +10536,7 @@ class Teleapi(Protocol):
             self,
             *,
             for_channels: Optional[bool] = None,
-    ) -> 'ChatAdministratorRights':
+    ) -> ChatAdministratorRights:
         """
         Use this method to get the current default administrator rights of the
         bot. Returns ChatAdministratorRights on success.
@@ -10553,7 +10556,7 @@ class Teleapi(Protocol):
             pay_for_upgrade: Optional[bool] = None,
             text: Optional[str] = None,
             text_parse_mode: Optional[str] = None,
-            text_entities: Optional[List['MessageEntity']] = None,
+            text_entities: Optional[List[MessageEntity]] = None,
     ) -> bool:
         """
         Sends a gift to the given user or channel chat. The gift can't be
@@ -10586,7 +10589,7 @@ class Teleapi(Protocol):
             star_count: int,
             text: Optional[str] = None,
             text_parse_mode: Optional[str] = None,
-            text_entities: Optional[List['MessageEntity']] = None,
+            text_entities: Optional[List[MessageEntity]] = None,
     ) -> bool:
         """
         Gifts a Telegram Premium subscription to the given user. Returns True
@@ -10768,7 +10771,7 @@ class Teleapi(Protocol):
             self,
             *,
             business_connection_id: str,
-            photo: 'InputProfilePhoto',
+            photo: InputProfilePhoto,
             is_public: Optional[bool] = None,
     ) -> bool:
         """
@@ -10807,7 +10810,7 @@ class Teleapi(Protocol):
             *,
             business_connection_id: str,
             show_gift_button: bool,
-            accepted_gift_types: 'AcceptedGiftTypes',
+            accepted_gift_types: AcceptedGiftTypes,
     ) -> bool:
         """
         Changes the privacy settings pertaining to incoming gifts in a managed
@@ -10825,7 +10828,7 @@ class Teleapi(Protocol):
             self,
             *,
             business_connection_id: str,
-    ) -> 'StarAmount':
+    ) -> StarAmount:
         """
         Returns the amount of Telegram Stars owned by a managed business
         account. Requires the can_view_gifts_and_stars business bot right.
@@ -10863,7 +10866,7 @@ class Teleapi(Protocol):
             sort_by_price: Optional[bool] = None,
             offset: Optional[str] = None,
             limit: Optional[int] = None,
-    ) -> 'OwnedGifts':
+    ) -> OwnedGifts:
         """
         Returns the gifts received and owned by a managed business account.
         Requires the can_view_gifts_and_stars business bot right. Returns
@@ -10958,15 +10961,15 @@ class Teleapi(Protocol):
             self,
             *,
             business_connection_id: str,
-            content: 'InputStoryContent',
+            content: InputStoryContent,
             active_period: int,
             caption: Optional[str] = None,
             parse_mode: Optional[str] = None,
-            caption_entities: Optional[List['MessageEntity']] = None,
-            areas: Optional[List['StoryArea']] = None,
+            caption_entities: Optional[List[MessageEntity]] = None,
+            areas: Optional[List[StoryArea]] = None,
             post_to_chat_page: Optional[bool] = None,
             protect_content: Optional[bool] = None,
-    ) -> 'Story':
+    ) -> Story:
         """
         Posts a story on behalf of a managed business account. Requires the
         can_manage_stories business bot right. Returns Story on success.
@@ -10992,12 +10995,12 @@ class Teleapi(Protocol):
             *,
             business_connection_id: str,
             story_id: int,
-            content: 'InputStoryContent',
+            content: InputStoryContent,
             caption: Optional[str] = None,
             parse_mode: Optional[str] = None,
-            caption_entities: Optional[List['MessageEntity']] = None,
-            areas: Optional[List['StoryArea']] = None,
-    ) -> 'Story':
+            caption_entities: Optional[List[MessageEntity]] = None,
+            areas: Optional[List[StoryArea]] = None,
+    ) -> Story:
         """
         Edits a story previously posted by the bot on behalf of a managed
         business account. Requires the can_manage_stories business bot right.
@@ -11040,9 +11043,9 @@ class Teleapi(Protocol):
             message_id: Optional[int] = None,
             inline_message_id: Optional[str] = None,
             parse_mode: Optional[str] = None,
-            entities: Optional[List['MessageEntity']] = None,
-            link_preview_options: Optional['LinkPreviewOptions'] = None,
-            reply_markup: Optional['InlineKeyboardMarkup'] = None,
+            entities: Optional[List[MessageEntity]] = None,
+            link_preview_options: Optional[LinkPreviewOptions] = None,
+            reply_markup: Optional[InlineKeyboardMarkup] = None,
     ) -> Union['Message', bool]:
         """
         Use this method to edit text and game messages. On success, if the
@@ -11079,9 +11082,9 @@ class Teleapi(Protocol):
             inline_message_id: Optional[str] = None,
             caption: Optional[str] = None,
             parse_mode: Optional[str] = None,
-            caption_entities: Optional[List['MessageEntity']] = None,
+            caption_entities: Optional[List[MessageEntity]] = None,
             show_caption_above_media: Optional[bool] = None,
-            reply_markup: Optional['InlineKeyboardMarkup'] = None,
+            reply_markup: Optional[InlineKeyboardMarkup] = None,
     ) -> Union['Message', bool]:
         """
         Use this method to edit captions of messages. On success, if the
@@ -11113,12 +11116,12 @@ class Teleapi(Protocol):
     def editMessageMedia(
             self,
             *,
-            media: 'InputMedia',
+            media: InputMedia,
             business_connection_id: Optional[str] = None,
             chat_id: Optional[Union[int, str]] = None,
             message_id: Optional[int] = None,
             inline_message_id: Optional[str] = None,
-            reply_markup: Optional['InlineKeyboardMarkup'] = None,
+            reply_markup: Optional[InlineKeyboardMarkup] = None,
     ) -> Union['Message', bool]:
         """
         Use this method to edit animation, audio, document, photo, or video
@@ -11160,7 +11163,7 @@ class Teleapi(Protocol):
             horizontal_accuracy: Optional[float] = None,
             heading: Optional[int] = None,
             proximity_alert_radius: Optional[int] = None,
-            reply_markup: Optional['InlineKeyboardMarkup'] = None,
+            reply_markup: Optional[InlineKeyboardMarkup] = None,
     ) -> Union['Message', bool]:
         """
         Use this method to edit live location messages. A location can be
@@ -11202,7 +11205,7 @@ class Teleapi(Protocol):
             chat_id: Optional[Union[int, str]] = None,
             message_id: Optional[int] = None,
             inline_message_id: Optional[str] = None,
-            reply_markup: Optional['InlineKeyboardMarkup'] = None,
+            reply_markup: Optional[InlineKeyboardMarkup] = None,
     ) -> Union['Message', bool]:
         """
         Use this method to stop updating a live location message before
@@ -11228,9 +11231,9 @@ class Teleapi(Protocol):
             business_connection_id: str,
             chat_id: int,
             message_id: int,
-            checklist: 'InputChecklist',
-            reply_markup: Optional['InlineKeyboardMarkup'] = None,
-    ) -> 'Message':
+            checklist: InputChecklist,
+            reply_markup: Optional[InlineKeyboardMarkup] = None,
+    ) -> Message:
         """
         Use this method to edit a checklist on behalf of a connected business
         account. On success, the edited Message is returned.
@@ -11251,7 +11254,7 @@ class Teleapi(Protocol):
             chat_id: Optional[Union[int, str]] = None,
             message_id: Optional[int] = None,
             inline_message_id: Optional[str] = None,
-            reply_markup: Optional['InlineKeyboardMarkup'] = None,
+            reply_markup: Optional[InlineKeyboardMarkup] = None,
     ) -> Union['Message', bool]:
         """
         Use this method to edit only the reply markup of messages. On success,
@@ -11279,8 +11282,8 @@ class Teleapi(Protocol):
             chat_id: Union[int, str],
             message_id: int,
             business_connection_id: Optional[str] = None,
-            reply_markup: Optional['InlineKeyboardMarkup'] = None,
-    ) -> 'Poll':
+            reply_markup: Optional[InlineKeyboardMarkup] = None,
+    ) -> Poll:
         """
         Use this method to stop a poll which was sent by the bot. On success,
         the stopped Poll is returned.
@@ -11383,7 +11386,7 @@ class Teleapi(Protocol):
             self,
             *,
             chat_id: Union[int, str],
-            sticker: Union['InputFile', str],
+            sticker: Union[InputFile, str],
             business_connection_id: Optional[str] = None,
             message_thread_id: Optional[int] = None,
             direct_messages_topic_id: Optional[int] = None,
@@ -11392,10 +11395,10 @@ class Teleapi(Protocol):
             protect_content: Optional[bool] = None,
             allow_paid_broadcast: Optional[bool] = None,
             message_effect_id: Optional[str] = None,
-            suggested_post_parameters: Optional['SuggestedPostParameters'] = None,
-            reply_parameters: Optional['ReplyParameters'] = None,
-            reply_markup: Optional[Union['InlineKeyboardMarkup', 'ReplyKeyboardMarkup', 'ReplyKeyboardRemove', 'ForceReply']] = None,
-    ) -> 'Message':
+            suggested_post_parameters: Optional[SuggestedPostParameters] = None,
+            reply_parameters: Optional[ReplyParameters] = None,
+            reply_markup: Optional[Union[InlineKeyboardMarkup, ReplyKeyboardMarkup, ReplyKeyboardRemove, ForceReply]] = None,
+    ) -> Message:
         """
         Use this method to send static .WEBP, animated .TGS, or video .WEBM
         stickers. On success, the sent Message is returned.
@@ -11438,7 +11441,7 @@ class Teleapi(Protocol):
             self,
             *,
             name: str,
-    ) -> 'StickerSet':
+    ) -> StickerSet:
         """
         Use this method to get a sticker set. On success, a StickerSet object
         is returned.
@@ -11451,7 +11454,7 @@ class Teleapi(Protocol):
             self,
             *,
             custom_emoji_ids: List[str],
-    ) -> List['Sticker']:
+    ) -> List[Sticker]:
         """
         Use this method to get information about custom emoji stickers by
         their identifiers. Returns an Array of Sticker objects.
@@ -11465,9 +11468,9 @@ class Teleapi(Protocol):
             self,
             *,
             user_id: int,
-            sticker: 'InputFile',
+            sticker: InputFile,
             sticker_format: str,
-    ) -> 'File':
+    ) -> File:
         """
         Use this method to upload a file with a sticker for later use in the
         createNewStickerSet, addStickerToSet, or replaceStickerInSet methods
@@ -11488,7 +11491,7 @@ class Teleapi(Protocol):
             user_id: int,
             name: str,
             title: str,
-            stickers: List['InputSticker'],
+            stickers: List[InputSticker],
             sticker_type: Optional[str] = None,
             needs_repainting: Optional[bool] = None,
     ) -> bool:
@@ -11520,7 +11523,7 @@ class Teleapi(Protocol):
             *,
             user_id: int,
             name: str,
-            sticker: 'InputSticker',
+            sticker: InputSticker,
     ) -> bool:
         """
         Use this method to add a new sticker to a set created by the bot.
@@ -11569,7 +11572,7 @@ class Teleapi(Protocol):
             user_id: int,
             name: str,
             old_sticker: str,
-            sticker: 'InputSticker',
+            sticker: InputSticker,
     ) -> bool:
         """
         Use this method to replace an existing sticker in a sticker set with a
@@ -11623,7 +11626,7 @@ class Teleapi(Protocol):
             self,
             *,
             sticker: str,
-            mask_position: Optional['MaskPosition'] = None,
+            mask_position: Optional[MaskPosition] = None,
     ) -> bool:
         """
         Use this method to change the mask position of a mask sticker. The
@@ -11657,7 +11660,7 @@ class Teleapi(Protocol):
             name: str,
             user_id: int,
             format: str,  # noqa
-            thumbnail: Optional[Union['InputFile', str]] = None,
+            thumbnail: Optional[Union[InputFile, str]] = None,
     ) -> bool:
         """
         Use this method to set the thumbnail of a regular or mask sticker set.
@@ -11719,11 +11722,11 @@ class Teleapi(Protocol):
             self,
             *,
             inline_query_id: str,
-            results: List['InlineQueryResult'],
+            results: List[InlineQueryResult],
             cache_time: Optional[int] = None,
             is_personal: Optional[bool] = None,
             next_offset: Optional[str] = None,
-            button: Optional['InlineQueryResultsButton'] = None,
+            button: Optional[InlineQueryResultsButton] = None,
     ) -> bool:
         """
         Use this method to send answers to an inline query. On success, True
@@ -11749,8 +11752,8 @@ class Teleapi(Protocol):
             self,
             *,
             web_app_query_id: str,
-            result: 'InlineQueryResult',
-    ) -> 'SentWebAppMessage':
+            result: InlineQueryResult,
+    ) -> SentWebAppMessage:
         """
         Use this method to set the result of an interaction with a Web App and
         send a corresponding message on behalf of the user to the chat from
@@ -11766,12 +11769,12 @@ class Teleapi(Protocol):
             self,
             *,
             user_id: int,
-            result: 'InlineQueryResult',
+            result: InlineQueryResult,
             allow_user_chats: Optional[bool] = None,
             allow_bot_chats: Optional[bool] = None,
             allow_group_chats: Optional[bool] = None,
             allow_channel_chats: Optional[bool] = None,
-    ) -> 'PreparedInlineMessage':
+    ) -> PreparedInlineMessage:
         """
         Stores a message that can be sent by a user of a Mini App. Returns a
         PreparedInlineMessage object.
@@ -11793,7 +11796,7 @@ class Teleapi(Protocol):
             description: str,
             payload: str,
             currency: str,
-            prices: List['LabeledPrice'],
+            prices: List[LabeledPrice],
             message_thread_id: Optional[int] = None,
             direct_messages_topic_id: Optional[int] = None,
             provider_token: Optional[str] = None,
@@ -11816,10 +11819,10 @@ class Teleapi(Protocol):
             protect_content: Optional[bool] = None,
             allow_paid_broadcast: Optional[bool] = None,
             message_effect_id: Optional[str] = None,
-            suggested_post_parameters: Optional['SuggestedPostParameters'] = None,
-            reply_parameters: Optional['ReplyParameters'] = None,
-            reply_markup: Optional['InlineKeyboardMarkup'] = None,
-    ) -> 'Message':
+            suggested_post_parameters: Optional[SuggestedPostParameters] = None,
+            reply_parameters: Optional[ReplyParameters] = None,
+            reply_markup: Optional[InlineKeyboardMarkup] = None,
+    ) -> Message:
         """
         Use this method to send invoices. On success, the sent Message is
         returned.
@@ -11907,7 +11910,7 @@ class Teleapi(Protocol):
             description: str,
             payload: str,
             currency: str,
-            prices: List['LabeledPrice'],
+            prices: List[LabeledPrice],
             business_connection_id: Optional[str] = None,
             provider_token: Optional[str] = None,
             subscription_period: Optional[int] = None,
@@ -11990,7 +11993,7 @@ class Teleapi(Protocol):
             *,
             shipping_query_id: str,
             ok: bool,
-            shipping_options: Optional[List['ShippingOption']] = None,
+            shipping_options: Optional[List[ShippingOption]] = None,
             error_message: Optional[str] = None,
     ) -> bool:
         """
@@ -12042,7 +12045,7 @@ class Teleapi(Protocol):
 
     def getMyStarBalance(
             self,
-    ) -> 'StarAmount':
+    ) -> StarAmount:
         """
         A method to get the current Telegram Stars balance of the bot.
         Requires no parameters. On success, returns a StarAmount object.
@@ -12054,7 +12057,7 @@ class Teleapi(Protocol):
             *,
             offset: Optional[int] = None,
             limit: Optional[int] = None,
-    ) -> 'StarTransactions':
+    ) -> StarTransactions:
         """
         Returns the bot's Telegram Star transactions in chronological order.
         On success, returns a StarTransactions object.
@@ -12104,7 +12107,7 @@ class Teleapi(Protocol):
             self,
             *,
             user_id: int,
-            errors: List['PassportElementError'],
+            errors: List[PassportElementError],
     ) -> bool:
         """
         Informs a user that some of the Telegram Passport elements they
@@ -12135,9 +12138,9 @@ class Teleapi(Protocol):
             protect_content: Optional[bool] = None,
             allow_paid_broadcast: Optional[bool] = None,
             message_effect_id: Optional[str] = None,
-            reply_parameters: Optional['ReplyParameters'] = None,
-            reply_markup: Optional['InlineKeyboardMarkup'] = None,
-    ) -> 'Message':
+            reply_parameters: Optional[ReplyParameters] = None,
+            reply_markup: Optional[InlineKeyboardMarkup] = None,
+    ) -> Message:
         """
         Use this method to send a game. On success, the sent Message is
         returned.
@@ -12205,7 +12208,7 @@ class Teleapi(Protocol):
             chat_id: Optional[int] = None,
             message_id: Optional[int] = None,
             inline_message_id: Optional[str] = None,
-    ) -> List['GameHighScore']:
+    ) -> List[GameHighScore]:
         """
         Use this method to get data for high score tables. Will return the
         score of the specified user and several of their neighbors in a game.
@@ -12230,7 +12233,7 @@ class TeleapiAsync(Protocol):
             limit: Optional[int] = None,
             timeout: Optional[int] = None,
             allowed_updates: Optional[List[str]] = None,
-    ) -> List['Update']:
+    ) -> List[Update]:
         """
         Use this method to receive incoming updates using long polling (wiki).
         Returns an Array of Update objects.
@@ -12263,7 +12266,7 @@ class TeleapiAsync(Protocol):
             self,
             *,
             url: str,
-            certificate: Optional['InputFile'] = None,
+            certificate: Optional[InputFile] = None,
             ip_address: Optional[str] = None,
             max_connections: Optional[int] = None,
             allowed_updates: Optional[List[str]] = None,
@@ -12326,7 +12329,7 @@ class TeleapiAsync(Protocol):
 
     async def getWebhookInfo(
             self,
-    ) -> 'WebhookInfo':
+    ) -> WebhookInfo:
         """
         Use this method to get current webhook status. Requires no parameters.
         On success, returns a WebhookInfo object. If the bot is using
@@ -12336,7 +12339,7 @@ class TeleapiAsync(Protocol):
 
     async def getMe(
             self,
-    ) -> 'User':
+    ) -> User:
         """
         A simple method for testing your bot's authentication token. Requires
         no parameters. Returns basic information about the bot in form of a
@@ -12380,16 +12383,16 @@ class TeleapiAsync(Protocol):
             message_thread_id: Optional[int] = None,
             direct_messages_topic_id: Optional[int] = None,
             parse_mode: Optional[str] = None,
-            entities: Optional[List['MessageEntity']] = None,
-            link_preview_options: Optional['LinkPreviewOptions'] = None,
+            entities: Optional[List[MessageEntity]] = None,
+            link_preview_options: Optional[LinkPreviewOptions] = None,
             disable_notification: Optional[bool] = None,
             protect_content: Optional[bool] = None,
             allow_paid_broadcast: Optional[bool] = None,
             message_effect_id: Optional[str] = None,
-            suggested_post_parameters: Optional['SuggestedPostParameters'] = None,
-            reply_parameters: Optional['ReplyParameters'] = None,
-            reply_markup: Optional[Union['InlineKeyboardMarkup', 'ReplyKeyboardMarkup', 'ReplyKeyboardRemove', 'ForceReply']] = None,
-    ) -> 'Message':
+            suggested_post_parameters: Optional[SuggestedPostParameters] = None,
+            reply_parameters: Optional[ReplyParameters] = None,
+            reply_markup: Optional[Union[InlineKeyboardMarkup, ReplyKeyboardMarkup, ReplyKeyboardRemove, ForceReply]] = None,
+    ) -> Message:
         """
         Use this method to send text messages. On success, the sent Message is
         returned.
@@ -12439,8 +12442,8 @@ class TeleapiAsync(Protocol):
             video_start_timestamp: Optional[int] = None,
             disable_notification: Optional[bool] = None,
             protect_content: Optional[bool] = None,
-            suggested_post_parameters: Optional['SuggestedPostParameters'] = None,
-    ) -> 'Message':
+            suggested_post_parameters: Optional[SuggestedPostParameters] = None,
+    ) -> Message:
         """
         Use this method to forward messages of any kind. Service messages and
         messages with protected content can't be forwarded. On success, the
@@ -12476,7 +12479,7 @@ class TeleapiAsync(Protocol):
             direct_messages_topic_id: Optional[int] = None,
             disable_notification: Optional[bool] = None,
             protect_content: Optional[bool] = None,
-    ) -> List['MessageId']:
+    ) -> List[MessageId]:
         """
         Use this method to forward multiple messages of any kind. If some of
         the specified messages can't be found or forwarded, they are skipped.
@@ -12514,15 +12517,15 @@ class TeleapiAsync(Protocol):
             video_start_timestamp: Optional[int] = None,
             caption: Optional[str] = None,
             parse_mode: Optional[str] = None,
-            caption_entities: Optional[List['MessageEntity']] = None,
+            caption_entities: Optional[List[MessageEntity]] = None,
             show_caption_above_media: Optional[bool] = None,
             disable_notification: Optional[bool] = None,
             protect_content: Optional[bool] = None,
             allow_paid_broadcast: Optional[bool] = None,
-            suggested_post_parameters: Optional['SuggestedPostParameters'] = None,
-            reply_parameters: Optional['ReplyParameters'] = None,
-            reply_markup: Optional[Union['InlineKeyboardMarkup', 'ReplyKeyboardMarkup', 'ReplyKeyboardRemove', 'ForceReply']] = None,
-    ) -> 'MessageId':
+            suggested_post_parameters: Optional[SuggestedPostParameters] = None,
+            reply_parameters: Optional[ReplyParameters] = None,
+            reply_markup: Optional[Union[InlineKeyboardMarkup, ReplyKeyboardMarkup, ReplyKeyboardRemove, ForceReply]] = None,
+    ) -> MessageId:
         """
         Use this method to copy messages of any kind. Service messages, paid
         media messages, giveaway messages, giveaway winners messages, and
@@ -12578,7 +12581,7 @@ class TeleapiAsync(Protocol):
             disable_notification: Optional[bool] = None,
             protect_content: Optional[bool] = None,
             remove_caption: Optional[bool] = None,
-    ) -> List['MessageId']:
+    ) -> List[MessageId]:
         """
         Use this method to copy messages of any kind. If some of the specified
         messages can't be found or copied, they are skipped. Service messages,
@@ -12612,23 +12615,23 @@ class TeleapiAsync(Protocol):
             self,
             *,
             chat_id: Union[int, str],
-            photo: Union['InputFile', str],
+            photo: Union[InputFile, str],
             business_connection_id: Optional[str] = None,
             message_thread_id: Optional[int] = None,
             direct_messages_topic_id: Optional[int] = None,
             caption: Optional[str] = None,
             parse_mode: Optional[str] = None,
-            caption_entities: Optional[List['MessageEntity']] = None,
+            caption_entities: Optional[List[MessageEntity]] = None,
             show_caption_above_media: Optional[bool] = None,
             has_spoiler: Optional[bool] = None,
             disable_notification: Optional[bool] = None,
             protect_content: Optional[bool] = None,
             allow_paid_broadcast: Optional[bool] = None,
             message_effect_id: Optional[str] = None,
-            suggested_post_parameters: Optional['SuggestedPostParameters'] = None,
-            reply_parameters: Optional['ReplyParameters'] = None,
-            reply_markup: Optional[Union['InlineKeyboardMarkup', 'ReplyKeyboardMarkup', 'ReplyKeyboardRemove', 'ForceReply']] = None,
-    ) -> 'Message':
+            suggested_post_parameters: Optional[SuggestedPostParameters] = None,
+            reply_parameters: Optional[ReplyParameters] = None,
+            reply_markup: Optional[Union[InlineKeyboardMarkup, ReplyKeyboardMarkup, ReplyKeyboardRemove, ForceReply]] = None,
+    ) -> Message:
         """
         Use this method to send photos. On success, the sent Message is
         returned.
@@ -12678,25 +12681,25 @@ class TeleapiAsync(Protocol):
             self,
             *,
             chat_id: Union[int, str],
-            audio: Union['InputFile', str],
+            audio: Union[InputFile, str],
             business_connection_id: Optional[str] = None,
             message_thread_id: Optional[int] = None,
             direct_messages_topic_id: Optional[int] = None,
             caption: Optional[str] = None,
             parse_mode: Optional[str] = None,
-            caption_entities: Optional[List['MessageEntity']] = None,
+            caption_entities: Optional[List[MessageEntity]] = None,
             duration: Optional[int] = None,
             performer: Optional[str] = None,
             title: Optional[str] = None,
-            thumbnail: Optional[Union['InputFile', str]] = None,
+            thumbnail: Optional[Union[InputFile, str]] = None,
             disable_notification: Optional[bool] = None,
             protect_content: Optional[bool] = None,
             allow_paid_broadcast: Optional[bool] = None,
             message_effect_id: Optional[str] = None,
-            suggested_post_parameters: Optional['SuggestedPostParameters'] = None,
-            reply_parameters: Optional['ReplyParameters'] = None,
-            reply_markup: Optional[Union['InlineKeyboardMarkup', 'ReplyKeyboardMarkup', 'ReplyKeyboardRemove', 'ForceReply']] = None,
-    ) -> 'Message':
+            suggested_post_parameters: Optional[SuggestedPostParameters] = None,
+            reply_parameters: Optional[ReplyParameters] = None,
+            reply_markup: Optional[Union[InlineKeyboardMarkup, ReplyKeyboardMarkup, ReplyKeyboardRemove, ForceReply]] = None,
+    ) -> Message:
         """
         Use this method to send audio files, if you want Telegram clients to
         display them in the music player. Your audio must be in the .MP3 or
@@ -12758,23 +12761,23 @@ class TeleapiAsync(Protocol):
             self,
             *,
             chat_id: Union[int, str],
-            document: Union['InputFile', str],
+            document: Union[InputFile, str],
             business_connection_id: Optional[str] = None,
             message_thread_id: Optional[int] = None,
             direct_messages_topic_id: Optional[int] = None,
-            thumbnail: Optional[Union['InputFile', str]] = None,
+            thumbnail: Optional[Union[InputFile, str]] = None,
             caption: Optional[str] = None,
             parse_mode: Optional[str] = None,
-            caption_entities: Optional[List['MessageEntity']] = None,
+            caption_entities: Optional[List[MessageEntity]] = None,
             disable_content_type_detection: Optional[bool] = None,
             disable_notification: Optional[bool] = None,
             protect_content: Optional[bool] = None,
             allow_paid_broadcast: Optional[bool] = None,
             message_effect_id: Optional[str] = None,
-            suggested_post_parameters: Optional['SuggestedPostParameters'] = None,
-            reply_parameters: Optional['ReplyParameters'] = None,
-            reply_markup: Optional[Union['InlineKeyboardMarkup', 'ReplyKeyboardMarkup', 'ReplyKeyboardRemove', 'ForceReply']] = None,
-    ) -> 'Message':
+            suggested_post_parameters: Optional[SuggestedPostParameters] = None,
+            reply_parameters: Optional[ReplyParameters] = None,
+            reply_markup: Optional[Union[InlineKeyboardMarkup, ReplyKeyboardMarkup, ReplyKeyboardRemove, ForceReply]] = None,
+    ) -> Message:
         """
         Use this method to send general files. On success, the sent Message is
         returned. Bots can currently send files of any type of up to 50 MB in
@@ -12831,19 +12834,19 @@ class TeleapiAsync(Protocol):
             self,
             *,
             chat_id: Union[int, str],
-            video: Union['InputFile', str],
+            video: Union[InputFile, str],
             business_connection_id: Optional[str] = None,
             message_thread_id: Optional[int] = None,
             direct_messages_topic_id: Optional[int] = None,
             duration: Optional[int] = None,
             width: Optional[int] = None,
             height: Optional[int] = None,
-            thumbnail: Optional[Union['InputFile', str]] = None,
-            cover: Optional[Union['InputFile', str]] = None,
+            thumbnail: Optional[Union[InputFile, str]] = None,
+            cover: Optional[Union[InputFile, str]] = None,
             start_timestamp: Optional[int] = None,
             caption: Optional[str] = None,
             parse_mode: Optional[str] = None,
-            caption_entities: Optional[List['MessageEntity']] = None,
+            caption_entities: Optional[List[MessageEntity]] = None,
             show_caption_above_media: Optional[bool] = None,
             has_spoiler: Optional[bool] = None,
             supports_streaming: Optional[bool] = None,
@@ -12851,10 +12854,10 @@ class TeleapiAsync(Protocol):
             protect_content: Optional[bool] = None,
             allow_paid_broadcast: Optional[bool] = None,
             message_effect_id: Optional[str] = None,
-            suggested_post_parameters: Optional['SuggestedPostParameters'] = None,
-            reply_parameters: Optional['ReplyParameters'] = None,
-            reply_markup: Optional[Union['InlineKeyboardMarkup', 'ReplyKeyboardMarkup', 'ReplyKeyboardRemove', 'ForceReply']] = None,
-    ) -> 'Message':
+            suggested_post_parameters: Optional[SuggestedPostParameters] = None,
+            reply_parameters: Optional[ReplyParameters] = None,
+            reply_markup: Optional[Union[InlineKeyboardMarkup, ReplyKeyboardMarkup, ReplyKeyboardRemove, ForceReply]] = None,
+    ) -> Message:
         """
         Use this method to send video files, Telegram clients support MPEG4
         videos (other formats may be sent as Document). On success, the sent
@@ -12923,27 +12926,27 @@ class TeleapiAsync(Protocol):
             self,
             *,
             chat_id: Union[int, str],
-            animation: Union['InputFile', str],
+            animation: Union[InputFile, str],
             business_connection_id: Optional[str] = None,
             message_thread_id: Optional[int] = None,
             direct_messages_topic_id: Optional[int] = None,
             duration: Optional[int] = None,
             width: Optional[int] = None,
             height: Optional[int] = None,
-            thumbnail: Optional[Union['InputFile', str]] = None,
+            thumbnail: Optional[Union[InputFile, str]] = None,
             caption: Optional[str] = None,
             parse_mode: Optional[str] = None,
-            caption_entities: Optional[List['MessageEntity']] = None,
+            caption_entities: Optional[List[MessageEntity]] = None,
             show_caption_above_media: Optional[bool] = None,
             has_spoiler: Optional[bool] = None,
             disable_notification: Optional[bool] = None,
             protect_content: Optional[bool] = None,
             allow_paid_broadcast: Optional[bool] = None,
             message_effect_id: Optional[str] = None,
-            suggested_post_parameters: Optional['SuggestedPostParameters'] = None,
-            reply_parameters: Optional['ReplyParameters'] = None,
-            reply_markup: Optional[Union['InlineKeyboardMarkup', 'ReplyKeyboardMarkup', 'ReplyKeyboardRemove', 'ForceReply']] = None,
-    ) -> 'Message':
+            suggested_post_parameters: Optional[SuggestedPostParameters] = None,
+            reply_parameters: Optional[ReplyParameters] = None,
+            reply_markup: Optional[Union[InlineKeyboardMarkup, ReplyKeyboardMarkup, ReplyKeyboardRemove, ForceReply]] = None,
+    ) -> Message:
         """
         Use this method to send animation files (GIF or H.264/MPEG-4 AVC video
         without sound). On success, the sent Message is returned. Bots can
@@ -13006,22 +13009,22 @@ class TeleapiAsync(Protocol):
             self,
             *,
             chat_id: Union[int, str],
-            voice: Union['InputFile', str],
+            voice: Union[InputFile, str],
             business_connection_id: Optional[str] = None,
             message_thread_id: Optional[int] = None,
             direct_messages_topic_id: Optional[int] = None,
             caption: Optional[str] = None,
             parse_mode: Optional[str] = None,
-            caption_entities: Optional[List['MessageEntity']] = None,
+            caption_entities: Optional[List[MessageEntity]] = None,
             duration: Optional[int] = None,
             disable_notification: Optional[bool] = None,
             protect_content: Optional[bool] = None,
             allow_paid_broadcast: Optional[bool] = None,
             message_effect_id: Optional[str] = None,
-            suggested_post_parameters: Optional['SuggestedPostParameters'] = None,
-            reply_parameters: Optional['ReplyParameters'] = None,
-            reply_markup: Optional[Union['InlineKeyboardMarkup', 'ReplyKeyboardMarkup', 'ReplyKeyboardRemove', 'ForceReply']] = None,
-    ) -> 'Message':
+            suggested_post_parameters: Optional[SuggestedPostParameters] = None,
+            reply_parameters: Optional[ReplyParameters] = None,
+            reply_markup: Optional[Union[InlineKeyboardMarkup, ReplyKeyboardMarkup, ReplyKeyboardRemove, ForceReply]] = None,
+    ) -> Message:
         """
         Use this method to send audio files, if you want Telegram clients to
         display the file as a playable voice message. For this to work, your
@@ -13072,21 +13075,21 @@ class TeleapiAsync(Protocol):
             self,
             *,
             chat_id: Union[int, str],
-            video_note: Union['InputFile', str],
+            video_note: Union[InputFile, str],
             business_connection_id: Optional[str] = None,
             message_thread_id: Optional[int] = None,
             direct_messages_topic_id: Optional[int] = None,
             duration: Optional[int] = None,
             length: Optional[int] = None,
-            thumbnail: Optional[Union['InputFile', str]] = None,
+            thumbnail: Optional[Union[InputFile, str]] = None,
             disable_notification: Optional[bool] = None,
             protect_content: Optional[bool] = None,
             allow_paid_broadcast: Optional[bool] = None,
             message_effect_id: Optional[str] = None,
-            suggested_post_parameters: Optional['SuggestedPostParameters'] = None,
-            reply_parameters: Optional['ReplyParameters'] = None,
-            reply_markup: Optional[Union['InlineKeyboardMarkup', 'ReplyKeyboardMarkup', 'ReplyKeyboardRemove', 'ForceReply']] = None,
-    ) -> 'Message':
+            suggested_post_parameters: Optional[SuggestedPostParameters] = None,
+            reply_parameters: Optional[ReplyParameters] = None,
+            reply_markup: Optional[Union[InlineKeyboardMarkup, ReplyKeyboardMarkup, ReplyKeyboardRemove, ForceReply]] = None,
+    ) -> Message:
         """
         As of v.4.0, Telegram clients support rounded square MPEG4 videos of
         up to 1 minute long. Use this method to send video messages. On
@@ -13138,22 +13141,22 @@ class TeleapiAsync(Protocol):
             *,
             chat_id: Union[int, str],
             star_count: int,
-            media: List['InputPaidMedia'],
+            media: List[InputPaidMedia],
             business_connection_id: Optional[str] = None,
             message_thread_id: Optional[int] = None,
             direct_messages_topic_id: Optional[int] = None,
             payload: Optional[str] = None,
             caption: Optional[str] = None,
             parse_mode: Optional[str] = None,
-            caption_entities: Optional[List['MessageEntity']] = None,
+            caption_entities: Optional[List[MessageEntity]] = None,
             show_caption_above_media: Optional[bool] = None,
             disable_notification: Optional[bool] = None,
             protect_content: Optional[bool] = None,
             allow_paid_broadcast: Optional[bool] = None,
-            suggested_post_parameters: Optional['SuggestedPostParameters'] = None,
-            reply_parameters: Optional['ReplyParameters'] = None,
-            reply_markup: Optional[Union['InlineKeyboardMarkup', 'ReplyKeyboardMarkup', 'ReplyKeyboardRemove', 'ForceReply']] = None,
-    ) -> 'Message':
+            suggested_post_parameters: Optional[SuggestedPostParameters] = None,
+            reply_parameters: Optional[ReplyParameters] = None,
+            reply_markup: Optional[Union[InlineKeyboardMarkup, ReplyKeyboardMarkup, ReplyKeyboardRemove, ForceReply]] = None,
+    ) -> Message:
         """
         Use this method to send paid media. On success, the sent Message is
         returned.
@@ -13201,7 +13204,7 @@ class TeleapiAsync(Protocol):
             self,
             *,
             chat_id: Union[int, str],
-            media: List['InputMediaAudio, InputMediaDocument, InputMediaPhoto and InputMediaVideo'],
+            media: List[Union[InputMediaAudio, InputMediaDocument, InputMediaPhoto, InputMediaVideo]],
             business_connection_id: Optional[str] = None,
             message_thread_id: Optional[int] = None,
             direct_messages_topic_id: Optional[int] = None,
@@ -13209,8 +13212,8 @@ class TeleapiAsync(Protocol):
             protect_content: Optional[bool] = None,
             allow_paid_broadcast: Optional[bool] = None,
             message_effect_id: Optional[str] = None,
-            reply_parameters: Optional['ReplyParameters'] = None,
-    ) -> List['Message']:
+            reply_parameters: Optional[ReplyParameters] = None,
+    ) -> List[Message]:
         """
         Use this method to send a group of photos, videos, documents or audios
         as an album. Documents and audio files can be only grouped in an album
@@ -13256,10 +13259,10 @@ class TeleapiAsync(Protocol):
             protect_content: Optional[bool] = None,
             allow_paid_broadcast: Optional[bool] = None,
             message_effect_id: Optional[str] = None,
-            suggested_post_parameters: Optional['SuggestedPostParameters'] = None,
-            reply_parameters: Optional['ReplyParameters'] = None,
-            reply_markup: Optional[Union['InlineKeyboardMarkup', 'ReplyKeyboardMarkup', 'ReplyKeyboardRemove', 'ForceReply']] = None,
-    ) -> 'Message':
+            suggested_post_parameters: Optional[SuggestedPostParameters] = None,
+            reply_parameters: Optional[ReplyParameters] = None,
+            reply_markup: Optional[Union[InlineKeyboardMarkup, ReplyKeyboardMarkup, ReplyKeyboardRemove, ForceReply]] = None,
+    ) -> Message:
         """
         Use this method to send point on the map. On success, the sent Message
         is returned.
@@ -13321,10 +13324,10 @@ class TeleapiAsync(Protocol):
             protect_content: Optional[bool] = None,
             allow_paid_broadcast: Optional[bool] = None,
             message_effect_id: Optional[str] = None,
-            suggested_post_parameters: Optional['SuggestedPostParameters'] = None,
-            reply_parameters: Optional['ReplyParameters'] = None,
-            reply_markup: Optional[Union['InlineKeyboardMarkup', 'ReplyKeyboardMarkup', 'ReplyKeyboardRemove', 'ForceReply']] = None,
-    ) -> 'Message':
+            suggested_post_parameters: Optional[SuggestedPostParameters] = None,
+            reply_parameters: Optional[ReplyParameters] = None,
+            reply_markup: Optional[Union[InlineKeyboardMarkup, ReplyKeyboardMarkup, ReplyKeyboardRemove, ForceReply]] = None,
+    ) -> Message:
         """
         Use this method to send information about a venue. On success, the
         sent Message is returned.
@@ -13381,10 +13384,10 @@ class TeleapiAsync(Protocol):
             protect_content: Optional[bool] = None,
             allow_paid_broadcast: Optional[bool] = None,
             message_effect_id: Optional[str] = None,
-            suggested_post_parameters: Optional['SuggestedPostParameters'] = None,
-            reply_parameters: Optional['ReplyParameters'] = None,
-            reply_markup: Optional[Union['InlineKeyboardMarkup', 'ReplyKeyboardMarkup', 'ReplyKeyboardRemove', 'ForceReply']] = None,
-    ) -> 'Message':
+            suggested_post_parameters: Optional[SuggestedPostParameters] = None,
+            reply_parameters: Optional[ReplyParameters] = None,
+            reply_markup: Optional[Union[InlineKeyboardMarkup, ReplyKeyboardMarkup, ReplyKeyboardRemove, ForceReply]] = None,
+    ) -> Message:
         """
         Use this method to send phone contacts. On success, the sent Message
         is returned.
@@ -13425,18 +13428,18 @@ class TeleapiAsync(Protocol):
             *,
             chat_id: Union[int, str],
             question: str,
-            options: List['InputPollOption'],
+            options: List[InputPollOption],
             business_connection_id: Optional[str] = None,
             message_thread_id: Optional[int] = None,
             question_parse_mode: Optional[str] = None,
-            question_entities: Optional[List['MessageEntity']] = None,
+            question_entities: Optional[List[MessageEntity]] = None,
             is_anonymous: Optional[bool] = None,
             type: Optional[str] = None,  # noqa
             allows_multiple_answers: Optional[bool] = None,
             correct_option_id: Optional[int] = None,
             explanation: Optional[str] = None,
             explanation_parse_mode: Optional[str] = None,
-            explanation_entities: Optional[List['MessageEntity']] = None,
+            explanation_entities: Optional[List[MessageEntity]] = None,
             open_period: Optional[int] = None,
             close_date: Optional[int] = None,
             is_closed: Optional[bool] = None,
@@ -13444,9 +13447,9 @@ class TeleapiAsync(Protocol):
             protect_content: Optional[bool] = None,
             allow_paid_broadcast: Optional[bool] = None,
             message_effect_id: Optional[str] = None,
-            reply_parameters: Optional['ReplyParameters'] = None,
-            reply_markup: Optional[Union['InlineKeyboardMarkup', 'ReplyKeyboardMarkup', 'ReplyKeyboardRemove', 'ForceReply']] = None,
-    ) -> 'Message':
+            reply_parameters: Optional[ReplyParameters] = None,
+            reply_markup: Optional[Union[InlineKeyboardMarkup, ReplyKeyboardMarkup, ReplyKeyboardRemove, ForceReply]] = None,
+    ) -> Message:
         """
         Use this method to send a native poll. On success, the sent Message is
         returned.
@@ -13504,13 +13507,13 @@ class TeleapiAsync(Protocol):
             *,
             business_connection_id: str,
             chat_id: int,
-            checklist: 'InputChecklist',
+            checklist: InputChecklist,
             disable_notification: Optional[bool] = None,
             protect_content: Optional[bool] = None,
             message_effect_id: Optional[str] = None,
-            reply_parameters: Optional['ReplyParameters'] = None,
-            reply_markup: Optional['InlineKeyboardMarkup'] = None,
-    ) -> 'Message':
+            reply_parameters: Optional[ReplyParameters] = None,
+            reply_markup: Optional[InlineKeyboardMarkup] = None,
+    ) -> Message:
         """
         Use this method to send a checklist on behalf of a connected business
         account. On success, the sent Message is returned.
@@ -13540,10 +13543,10 @@ class TeleapiAsync(Protocol):
             protect_content: Optional[bool] = None,
             allow_paid_broadcast: Optional[bool] = None,
             message_effect_id: Optional[str] = None,
-            suggested_post_parameters: Optional['SuggestedPostParameters'] = None,
-            reply_parameters: Optional['ReplyParameters'] = None,
-            reply_markup: Optional[Union['InlineKeyboardMarkup', 'ReplyKeyboardMarkup', 'ReplyKeyboardRemove', 'ForceReply']] = None,
-    ) -> 'Message':
+            suggested_post_parameters: Optional[SuggestedPostParameters] = None,
+            reply_parameters: Optional[ReplyParameters] = None,
+            reply_markup: Optional[Union[InlineKeyboardMarkup, ReplyKeyboardMarkup, ReplyKeyboardRemove, ForceReply]] = None,
+    ) -> Message:
         """
         Use this method to send an animated emoji that will display a random
         value. On success, the sent Message is returned.
@@ -13613,7 +13616,7 @@ class TeleapiAsync(Protocol):
             *,
             chat_id: Union[int, str],
             message_id: int,
-            reaction: Optional[List['ReactionType']] = None,
+            reaction: Optional[List[ReactionType]] = None,
             is_big: Optional[bool] = None,
     ) -> bool:
         """
@@ -13643,7 +13646,7 @@ class TeleapiAsync(Protocol):
             user_id: int,
             offset: Optional[int] = None,
             limit: Optional[int] = None,
-    ) -> 'UserProfilePhotos':
+    ) -> UserProfilePhotos:
         """
         Use this method to get a list of profile pictures for a user. Returns
         a UserProfilePhotos object.
@@ -13679,7 +13682,7 @@ class TeleapiAsync(Protocol):
             self,
             *,
             file_id: str,
-    ) -> 'File':
+    ) -> File:
         """
         Use this method to get basic information about a file and prepare it
         for downloading. For the moment, bots can download files of up to 20MB
@@ -13753,7 +13756,7 @@ class TeleapiAsync(Protocol):
             *,
             chat_id: Union[int, str],
             user_id: int,
-            permissions: 'ChatPermissions',
+            permissions: ChatPermissions,
             use_independent_chat_permissions: Optional[bool] = None,
             until_date: Optional[int] = None,
     ) -> bool:
@@ -13906,7 +13909,7 @@ class TeleapiAsync(Protocol):
             self,
             *,
             chat_id: Union[int, str],
-            permissions: 'ChatPermissions',
+            permissions: ChatPermissions,
             use_independent_chat_permissions: Optional[bool] = None,
     ) -> bool:
         """
@@ -13952,7 +13955,7 @@ class TeleapiAsync(Protocol):
             expire_date: Optional[int] = None,
             member_limit: Optional[int] = None,
             creates_join_request: Optional[bool] = None,
-    ) -> 'ChatInviteLink':
+    ) -> ChatInviteLink:
         """
         Use this method to create an additional invite link for a chat. The
         bot must be an administrator in the chat for this to work and must
@@ -13980,7 +13983,7 @@ class TeleapiAsync(Protocol):
             expire_date: Optional[int] = None,
             member_limit: Optional[int] = None,
             creates_join_request: Optional[bool] = None,
-    ) -> 'ChatInviteLink':
+    ) -> ChatInviteLink:
         """
         Use this method to edit a non-primary invite link created by the bot.
         The bot must be an administrator in the chat for this to work and must
@@ -14006,7 +14009,7 @@ class TeleapiAsync(Protocol):
             subscription_period: int,
             subscription_price: int,
             name: Optional[str] = None,
-    ) -> 'ChatInviteLink':
+    ) -> ChatInviteLink:
         """
         Use this method to create a subscription invite link for a channel
         chat. The bot must have the can_invite_users administrator rights. The
@@ -14030,7 +14033,7 @@ class TeleapiAsync(Protocol):
             chat_id: Union[int, str],
             invite_link: str,
             name: Optional[str] = None,
-    ) -> 'ChatInviteLink':
+    ) -> ChatInviteLink:
         """
         Use this method to edit a subscription invite link created by the bot.
         The bot must have the can_invite_users administrator rights. Returns
@@ -14048,7 +14051,7 @@ class TeleapiAsync(Protocol):
             *,
             chat_id: Union[int, str],
             invite_link: str,
-    ) -> 'ChatInviteLink':
+    ) -> ChatInviteLink:
         """
         Use this method to revoke an invite link created by the bot. If the
         primary link is revoked, a new link is automatically generated. The
@@ -14100,7 +14103,7 @@ class TeleapiAsync(Protocol):
             self,
             *,
             chat_id: Union[int, str],
-            photo: 'InputFile',
+            photo: InputFile,
     ) -> bool:
         """
         Use this method to set a new profile photo for the chat. Photos can't
@@ -14256,7 +14259,7 @@ class TeleapiAsync(Protocol):
             self,
             *,
             chat_id: Union[int, str],
-    ) -> 'ChatFullInfo':
+    ) -> ChatFullInfo:
         """
         Use this method to get up-to-date information about the chat. Returns
         a ChatFullInfo object on success.
@@ -14270,7 +14273,7 @@ class TeleapiAsync(Protocol):
             self,
             *,
             chat_id: Union[int, str],
-    ) -> List['ChatMember']:
+    ) -> List[ChatMember]:
         """
         Use this method to get a list of administrators in a chat, which
         aren't bots. Returns an Array of ChatMember objects.
@@ -14299,7 +14302,7 @@ class TeleapiAsync(Protocol):
             *,
             chat_id: Union[int, str],
             user_id: int,
-    ) -> 'ChatMember':
+    ) -> ChatMember:
         """
         Use this method to get information about a member of a chat. The
         method is only guaranteed to work for other users if the bot is an
@@ -14349,7 +14352,7 @@ class TeleapiAsync(Protocol):
 
     async def getForumTopicIconStickers(
             self,
-    ) -> List['Sticker']:
+    ) -> List[Sticker]:
         """
         Use this method to get custom emoji stickers, which can be used as a
         forum topic icon by any user. Requires no parameters. Returns an Array
@@ -14364,7 +14367,7 @@ class TeleapiAsync(Protocol):
             name: str,
             icon_color: Optional[int] = None,
             icon_custom_emoji_id: Optional[str] = None,
-    ) -> 'ForumTopic':
+    ) -> ForumTopic:
         """
         Use this method to create a topic in a forum supergroup chat. The bot
         must be an administrator in the chat for this to work and must have
@@ -14615,7 +14618,7 @@ class TeleapiAsync(Protocol):
             *,
             chat_id: Union[int, str],
             user_id: int,
-    ) -> 'UserChatBoosts':
+    ) -> UserChatBoosts:
         """
         Use this method to get the list of boosts added to a chat by a user.
         Requires administrator rights in the chat. Returns a UserChatBoosts
@@ -14631,7 +14634,7 @@ class TeleapiAsync(Protocol):
             self,
             *,
             business_connection_id: str,
-    ) -> 'BusinessConnection':
+    ) -> BusinessConnection:
         """
         Use this method to get information about the connection of the bot
         with a business account. Returns a BusinessConnection object on
@@ -14644,8 +14647,8 @@ class TeleapiAsync(Protocol):
     async def setMyCommands(
             self,
             *,
-            commands: List['BotCommand'],
-            scope: Optional['BotCommandScope'] = None,
+            commands: List[BotCommand],
+            scope: Optional[BotCommandScope] = None,
             language_code: Optional[str] = None,
     ) -> bool:
         """
@@ -14665,7 +14668,7 @@ class TeleapiAsync(Protocol):
     async def deleteMyCommands(
             self,
             *,
-            scope: Optional['BotCommandScope'] = None,
+            scope: Optional[BotCommandScope] = None,
             language_code: Optional[str] = None,
     ) -> bool:
         """
@@ -14684,9 +14687,9 @@ class TeleapiAsync(Protocol):
     async def getMyCommands(
             self,
             *,
-            scope: Optional['BotCommandScope'] = None,
+            scope: Optional[BotCommandScope] = None,
             language_code: Optional[str] = None,
-    ) -> List['BotCommand']:
+    ) -> List[BotCommand]:
         """
         Use this method to get the current list of the bot's commands for the
         given scope and user language. Returns an Array of BotCommand objects.
@@ -14718,7 +14721,7 @@ class TeleapiAsync(Protocol):
             self,
             *,
             language_code: Optional[str] = None,
-    ) -> 'BotName':
+    ) -> BotName:
         """
         Use this method to get the current bot name for the given user
         language. Returns BotName on success.
@@ -14749,7 +14752,7 @@ class TeleapiAsync(Protocol):
             self,
             *,
             language_code: Optional[str] = None,
-    ) -> 'BotDescription':
+    ) -> BotDescription:
         """
         Use this method to get the current bot description for the given user
         language. Returns BotDescription on success.
@@ -14782,7 +14785,7 @@ class TeleapiAsync(Protocol):
             self,
             *,
             language_code: Optional[str] = None,
-    ) -> 'BotShortDescription':
+    ) -> BotShortDescription:
         """
         Use this method to get the current bot short description for the given
         user language. Returns BotShortDescription on success.
@@ -14795,7 +14798,7 @@ class TeleapiAsync(Protocol):
             self,
             *,
             chat_id: Optional[int] = None,
-            menu_button: Optional['MenuButton'] = None,
+            menu_button: Optional[MenuButton] = None,
     ) -> bool:
         """
         Use this method to change the bot's menu button in a private chat, or
@@ -14812,7 +14815,7 @@ class TeleapiAsync(Protocol):
             self,
             *,
             chat_id: Optional[int] = None,
-    ) -> 'MenuButton':
+    ) -> MenuButton:
         """
         Use this method to get the current value of the bot's menu button in a
         private chat, or the default menu button. Returns MenuButton on
@@ -14826,7 +14829,7 @@ class TeleapiAsync(Protocol):
     async def setMyDefaultAdministratorRights(
             self,
             *,
-            rights: Optional['ChatAdministratorRights'] = None,
+            rights: Optional[ChatAdministratorRights] = None,
             for_channels: Optional[bool] = None,
     ) -> bool:
         """
@@ -14847,7 +14850,7 @@ class TeleapiAsync(Protocol):
             self,
             *,
             for_channels: Optional[bool] = None,
-    ) -> 'ChatAdministratorRights':
+    ) -> ChatAdministratorRights:
         """
         Use this method to get the current default administrator rights of the
         bot. Returns ChatAdministratorRights on success.
@@ -14867,7 +14870,7 @@ class TeleapiAsync(Protocol):
             pay_for_upgrade: Optional[bool] = None,
             text: Optional[str] = None,
             text_parse_mode: Optional[str] = None,
-            text_entities: Optional[List['MessageEntity']] = None,
+            text_entities: Optional[List[MessageEntity]] = None,
     ) -> bool:
         """
         Sends a gift to the given user or channel chat. The gift can't be
@@ -14900,7 +14903,7 @@ class TeleapiAsync(Protocol):
             star_count: int,
             text: Optional[str] = None,
             text_parse_mode: Optional[str] = None,
-            text_entities: Optional[List['MessageEntity']] = None,
+            text_entities: Optional[List[MessageEntity]] = None,
     ) -> bool:
         """
         Gifts a Telegram Premium subscription to the given user. Returns True
@@ -15082,7 +15085,7 @@ class TeleapiAsync(Protocol):
             self,
             *,
             business_connection_id: str,
-            photo: 'InputProfilePhoto',
+            photo: InputProfilePhoto,
             is_public: Optional[bool] = None,
     ) -> bool:
         """
@@ -15121,7 +15124,7 @@ class TeleapiAsync(Protocol):
             *,
             business_connection_id: str,
             show_gift_button: bool,
-            accepted_gift_types: 'AcceptedGiftTypes',
+            accepted_gift_types: AcceptedGiftTypes,
     ) -> bool:
         """
         Changes the privacy settings pertaining to incoming gifts in a managed
@@ -15139,7 +15142,7 @@ class TeleapiAsync(Protocol):
             self,
             *,
             business_connection_id: str,
-    ) -> 'StarAmount':
+    ) -> StarAmount:
         """
         Returns the amount of Telegram Stars owned by a managed business
         account. Requires the can_view_gifts_and_stars business bot right.
@@ -15177,7 +15180,7 @@ class TeleapiAsync(Protocol):
             sort_by_price: Optional[bool] = None,
             offset: Optional[str] = None,
             limit: Optional[int] = None,
-    ) -> 'OwnedGifts':
+    ) -> OwnedGifts:
         """
         Returns the gifts received and owned by a managed business account.
         Requires the can_view_gifts_and_stars business bot right. Returns
@@ -15272,15 +15275,15 @@ class TeleapiAsync(Protocol):
             self,
             *,
             business_connection_id: str,
-            content: 'InputStoryContent',
+            content: InputStoryContent,
             active_period: int,
             caption: Optional[str] = None,
             parse_mode: Optional[str] = None,
-            caption_entities: Optional[List['MessageEntity']] = None,
-            areas: Optional[List['StoryArea']] = None,
+            caption_entities: Optional[List[MessageEntity]] = None,
+            areas: Optional[List[StoryArea]] = None,
             post_to_chat_page: Optional[bool] = None,
             protect_content: Optional[bool] = None,
-    ) -> 'Story':
+    ) -> Story:
         """
         Posts a story on behalf of a managed business account. Requires the
         can_manage_stories business bot right. Returns Story on success.
@@ -15306,12 +15309,12 @@ class TeleapiAsync(Protocol):
             *,
             business_connection_id: str,
             story_id: int,
-            content: 'InputStoryContent',
+            content: InputStoryContent,
             caption: Optional[str] = None,
             parse_mode: Optional[str] = None,
-            caption_entities: Optional[List['MessageEntity']] = None,
-            areas: Optional[List['StoryArea']] = None,
-    ) -> 'Story':
+            caption_entities: Optional[List[MessageEntity]] = None,
+            areas: Optional[List[StoryArea]] = None,
+    ) -> Story:
         """
         Edits a story previously posted by the bot on behalf of a managed
         business account. Requires the can_manage_stories business bot right.
@@ -15354,9 +15357,9 @@ class TeleapiAsync(Protocol):
             message_id: Optional[int] = None,
             inline_message_id: Optional[str] = None,
             parse_mode: Optional[str] = None,
-            entities: Optional[List['MessageEntity']] = None,
-            link_preview_options: Optional['LinkPreviewOptions'] = None,
-            reply_markup: Optional['InlineKeyboardMarkup'] = None,
+            entities: Optional[List[MessageEntity]] = None,
+            link_preview_options: Optional[LinkPreviewOptions] = None,
+            reply_markup: Optional[InlineKeyboardMarkup] = None,
     ) -> Union['Message', bool]:
         """
         Use this method to edit text and game messages. On success, if the
@@ -15393,9 +15396,9 @@ class TeleapiAsync(Protocol):
             inline_message_id: Optional[str] = None,
             caption: Optional[str] = None,
             parse_mode: Optional[str] = None,
-            caption_entities: Optional[List['MessageEntity']] = None,
+            caption_entities: Optional[List[MessageEntity]] = None,
             show_caption_above_media: Optional[bool] = None,
-            reply_markup: Optional['InlineKeyboardMarkup'] = None,
+            reply_markup: Optional[InlineKeyboardMarkup] = None,
     ) -> Union['Message', bool]:
         """
         Use this method to edit captions of messages. On success, if the
@@ -15427,12 +15430,12 @@ class TeleapiAsync(Protocol):
     async def editMessageMedia(
             self,
             *,
-            media: 'InputMedia',
+            media: InputMedia,
             business_connection_id: Optional[str] = None,
             chat_id: Optional[Union[int, str]] = None,
             message_id: Optional[int] = None,
             inline_message_id: Optional[str] = None,
-            reply_markup: Optional['InlineKeyboardMarkup'] = None,
+            reply_markup: Optional[InlineKeyboardMarkup] = None,
     ) -> Union['Message', bool]:
         """
         Use this method to edit animation, audio, document, photo, or video
@@ -15474,7 +15477,7 @@ class TeleapiAsync(Protocol):
             horizontal_accuracy: Optional[float] = None,
             heading: Optional[int] = None,
             proximity_alert_radius: Optional[int] = None,
-            reply_markup: Optional['InlineKeyboardMarkup'] = None,
+            reply_markup: Optional[InlineKeyboardMarkup] = None,
     ) -> Union['Message', bool]:
         """
         Use this method to edit live location messages. A location can be
@@ -15516,7 +15519,7 @@ class TeleapiAsync(Protocol):
             chat_id: Optional[Union[int, str]] = None,
             message_id: Optional[int] = None,
             inline_message_id: Optional[str] = None,
-            reply_markup: Optional['InlineKeyboardMarkup'] = None,
+            reply_markup: Optional[InlineKeyboardMarkup] = None,
     ) -> Union['Message', bool]:
         """
         Use this method to stop updating a live location message before
@@ -15542,9 +15545,9 @@ class TeleapiAsync(Protocol):
             business_connection_id: str,
             chat_id: int,
             message_id: int,
-            checklist: 'InputChecklist',
-            reply_markup: Optional['InlineKeyboardMarkup'] = None,
-    ) -> 'Message':
+            checklist: InputChecklist,
+            reply_markup: Optional[InlineKeyboardMarkup] = None,
+    ) -> Message:
         """
         Use this method to edit a checklist on behalf of a connected business
         account. On success, the edited Message is returned.
@@ -15565,7 +15568,7 @@ class TeleapiAsync(Protocol):
             chat_id: Optional[Union[int, str]] = None,
             message_id: Optional[int] = None,
             inline_message_id: Optional[str] = None,
-            reply_markup: Optional['InlineKeyboardMarkup'] = None,
+            reply_markup: Optional[InlineKeyboardMarkup] = None,
     ) -> Union['Message', bool]:
         """
         Use this method to edit only the reply markup of messages. On success,
@@ -15593,8 +15596,8 @@ class TeleapiAsync(Protocol):
             chat_id: Union[int, str],
             message_id: int,
             business_connection_id: Optional[str] = None,
-            reply_markup: Optional['InlineKeyboardMarkup'] = None,
-    ) -> 'Poll':
+            reply_markup: Optional[InlineKeyboardMarkup] = None,
+    ) -> Poll:
         """
         Use this method to stop a poll which was sent by the bot. On success,
         the stopped Poll is returned.
@@ -15697,7 +15700,7 @@ class TeleapiAsync(Protocol):
             self,
             *,
             chat_id: Union[int, str],
-            sticker: Union['InputFile', str],
+            sticker: Union[InputFile, str],
             business_connection_id: Optional[str] = None,
             message_thread_id: Optional[int] = None,
             direct_messages_topic_id: Optional[int] = None,
@@ -15706,10 +15709,10 @@ class TeleapiAsync(Protocol):
             protect_content: Optional[bool] = None,
             allow_paid_broadcast: Optional[bool] = None,
             message_effect_id: Optional[str] = None,
-            suggested_post_parameters: Optional['SuggestedPostParameters'] = None,
-            reply_parameters: Optional['ReplyParameters'] = None,
-            reply_markup: Optional[Union['InlineKeyboardMarkup', 'ReplyKeyboardMarkup', 'ReplyKeyboardRemove', 'ForceReply']] = None,
-    ) -> 'Message':
+            suggested_post_parameters: Optional[SuggestedPostParameters] = None,
+            reply_parameters: Optional[ReplyParameters] = None,
+            reply_markup: Optional[Union[InlineKeyboardMarkup, ReplyKeyboardMarkup, ReplyKeyboardRemove, ForceReply]] = None,
+    ) -> Message:
         """
         Use this method to send static .WEBP, animated .TGS, or video .WEBM
         stickers. On success, the sent Message is returned.
@@ -15752,7 +15755,7 @@ class TeleapiAsync(Protocol):
             self,
             *,
             name: str,
-    ) -> 'StickerSet':
+    ) -> StickerSet:
         """
         Use this method to get a sticker set. On success, a StickerSet object
         is returned.
@@ -15765,7 +15768,7 @@ class TeleapiAsync(Protocol):
             self,
             *,
             custom_emoji_ids: List[str],
-    ) -> List['Sticker']:
+    ) -> List[Sticker]:
         """
         Use this method to get information about custom emoji stickers by
         their identifiers. Returns an Array of Sticker objects.
@@ -15779,9 +15782,9 @@ class TeleapiAsync(Protocol):
             self,
             *,
             user_id: int,
-            sticker: 'InputFile',
+            sticker: InputFile,
             sticker_format: str,
-    ) -> 'File':
+    ) -> File:
         """
         Use this method to upload a file with a sticker for later use in the
         createNewStickerSet, addStickerToSet, or replaceStickerInSet methods
@@ -15802,7 +15805,7 @@ class TeleapiAsync(Protocol):
             user_id: int,
             name: str,
             title: str,
-            stickers: List['InputSticker'],
+            stickers: List[InputSticker],
             sticker_type: Optional[str] = None,
             needs_repainting: Optional[bool] = None,
     ) -> bool:
@@ -15834,7 +15837,7 @@ class TeleapiAsync(Protocol):
             *,
             user_id: int,
             name: str,
-            sticker: 'InputSticker',
+            sticker: InputSticker,
     ) -> bool:
         """
         Use this method to add a new sticker to a set created by the bot.
@@ -15883,7 +15886,7 @@ class TeleapiAsync(Protocol):
             user_id: int,
             name: str,
             old_sticker: str,
-            sticker: 'InputSticker',
+            sticker: InputSticker,
     ) -> bool:
         """
         Use this method to replace an existing sticker in a sticker set with a
@@ -15937,7 +15940,7 @@ class TeleapiAsync(Protocol):
             self,
             *,
             sticker: str,
-            mask_position: Optional['MaskPosition'] = None,
+            mask_position: Optional[MaskPosition] = None,
     ) -> bool:
         """
         Use this method to change the mask position of a mask sticker. The
@@ -15971,7 +15974,7 @@ class TeleapiAsync(Protocol):
             name: str,
             user_id: int,
             format: str,  # noqa
-            thumbnail: Optional[Union['InputFile', str]] = None,
+            thumbnail: Optional[Union[InputFile, str]] = None,
     ) -> bool:
         """
         Use this method to set the thumbnail of a regular or mask sticker set.
@@ -16033,11 +16036,11 @@ class TeleapiAsync(Protocol):
             self,
             *,
             inline_query_id: str,
-            results: List['InlineQueryResult'],
+            results: List[InlineQueryResult],
             cache_time: Optional[int] = None,
             is_personal: Optional[bool] = None,
             next_offset: Optional[str] = None,
-            button: Optional['InlineQueryResultsButton'] = None,
+            button: Optional[InlineQueryResultsButton] = None,
     ) -> bool:
         """
         Use this method to send answers to an inline query. On success, True
@@ -16063,8 +16066,8 @@ class TeleapiAsync(Protocol):
             self,
             *,
             web_app_query_id: str,
-            result: 'InlineQueryResult',
-    ) -> 'SentWebAppMessage':
+            result: InlineQueryResult,
+    ) -> SentWebAppMessage:
         """
         Use this method to set the result of an interaction with a Web App and
         send a corresponding message on behalf of the user to the chat from
@@ -16080,12 +16083,12 @@ class TeleapiAsync(Protocol):
             self,
             *,
             user_id: int,
-            result: 'InlineQueryResult',
+            result: InlineQueryResult,
             allow_user_chats: Optional[bool] = None,
             allow_bot_chats: Optional[bool] = None,
             allow_group_chats: Optional[bool] = None,
             allow_channel_chats: Optional[bool] = None,
-    ) -> 'PreparedInlineMessage':
+    ) -> PreparedInlineMessage:
         """
         Stores a message that can be sent by a user of a Mini App. Returns a
         PreparedInlineMessage object.
@@ -16107,7 +16110,7 @@ class TeleapiAsync(Protocol):
             description: str,
             payload: str,
             currency: str,
-            prices: List['LabeledPrice'],
+            prices: List[LabeledPrice],
             message_thread_id: Optional[int] = None,
             direct_messages_topic_id: Optional[int] = None,
             provider_token: Optional[str] = None,
@@ -16130,10 +16133,10 @@ class TeleapiAsync(Protocol):
             protect_content: Optional[bool] = None,
             allow_paid_broadcast: Optional[bool] = None,
             message_effect_id: Optional[str] = None,
-            suggested_post_parameters: Optional['SuggestedPostParameters'] = None,
-            reply_parameters: Optional['ReplyParameters'] = None,
-            reply_markup: Optional['InlineKeyboardMarkup'] = None,
-    ) -> 'Message':
+            suggested_post_parameters: Optional[SuggestedPostParameters] = None,
+            reply_parameters: Optional[ReplyParameters] = None,
+            reply_markup: Optional[InlineKeyboardMarkup] = None,
+    ) -> Message:
         """
         Use this method to send invoices. On success, the sent Message is
         returned.
@@ -16221,7 +16224,7 @@ class TeleapiAsync(Protocol):
             description: str,
             payload: str,
             currency: str,
-            prices: List['LabeledPrice'],
+            prices: List[LabeledPrice],
             business_connection_id: Optional[str] = None,
             provider_token: Optional[str] = None,
             subscription_period: Optional[int] = None,
@@ -16304,7 +16307,7 @@ class TeleapiAsync(Protocol):
             *,
             shipping_query_id: str,
             ok: bool,
-            shipping_options: Optional[List['ShippingOption']] = None,
+            shipping_options: Optional[List[ShippingOption]] = None,
             error_message: Optional[str] = None,
     ) -> bool:
         """
@@ -16356,7 +16359,7 @@ class TeleapiAsync(Protocol):
 
     async def getMyStarBalance(
             self,
-    ) -> 'StarAmount':
+    ) -> StarAmount:
         """
         A method to get the current Telegram Stars balance of the bot.
         Requires no parameters. On success, returns a StarAmount object.
@@ -16368,7 +16371,7 @@ class TeleapiAsync(Protocol):
             *,
             offset: Optional[int] = None,
             limit: Optional[int] = None,
-    ) -> 'StarTransactions':
+    ) -> StarTransactions:
         """
         Returns the bot's Telegram Star transactions in chronological order.
         On success, returns a StarTransactions object.
@@ -16418,7 +16421,7 @@ class TeleapiAsync(Protocol):
             self,
             *,
             user_id: int,
-            errors: List['PassportElementError'],
+            errors: List[PassportElementError],
     ) -> bool:
         """
         Informs a user that some of the Telegram Passport elements they
@@ -16449,9 +16452,9 @@ class TeleapiAsync(Protocol):
             protect_content: Optional[bool] = None,
             allow_paid_broadcast: Optional[bool] = None,
             message_effect_id: Optional[str] = None,
-            reply_parameters: Optional['ReplyParameters'] = None,
-            reply_markup: Optional['InlineKeyboardMarkup'] = None,
-    ) -> 'Message':
+            reply_parameters: Optional[ReplyParameters] = None,
+            reply_markup: Optional[InlineKeyboardMarkup] = None,
+    ) -> Message:
         """
         Use this method to send a game. On success, the sent Message is
         returned.
@@ -16519,7 +16522,7 @@ class TeleapiAsync(Protocol):
             chat_id: Optional[int] = None,
             message_id: Optional[int] = None,
             inline_message_id: Optional[str] = None,
-    ) -> List['GameHighScore']:
+    ) -> List[GameHighScore]:
         """
         Use this method to get data for high score tables. Will return the
         score of the specified user and several of their neighbors in a game.

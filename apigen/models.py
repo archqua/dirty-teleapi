@@ -51,7 +51,7 @@ class ApiType(BaseModel):
     py_annotation: str
 
     @staticmethod
-    def parse(*, original_type: str, optional: bool) -> "ApiType":
+    def parse(*, original_type: str, optional: bool, eager: bool = False) -> "ApiType":
         is_list = False
         is_list_of_list = False
         types = []
@@ -61,7 +61,17 @@ class ApiType(BaseModel):
             is_list = True
             is_list_of_list = True
         elif original_type.startswith("Array of"):
-            types.append(original_type[9:])
+            tail = original_type[9:]
+            if "," in tail or " and " in tail:
+                # see `sendMediaGroup` docs for `media` parameter
+                # split by ","
+                tail_types = [t.strip() for t in tail.split(",")]
+                # split by " and "
+                tail_types = sum([[t.strip() for t in tt.split(" and ")] for tt in tail_types], [])
+                types.append(f"Union[{', '.join(tail_types)}]")
+            else:
+                # usual case
+                types.append(original_type[9:])
             is_list = True
         elif " or " in original_type:
             types = original_type.split(" or ")
@@ -79,7 +89,9 @@ class ApiType(BaseModel):
                         "bool"
                         if t == "Boolean"
                         else (
-                            "bool" if t == "True" else "str" if t == "String" else "float" if t == "Float" else f"'{t}'"
+                            "bool" if t == "True" else "str" if t == "String" else "float" if t == "Float" else (
+                                f"{t}" if eager else f"'{t}'"
+                            )
                         )
                     )
                 )
@@ -104,7 +116,7 @@ class ApiType(BaseModel):
         return ApiType(py_annotation=parsed)
 
     @staticmethod
-    def parse_return_type(description: str) -> "ApiType":
+    def parse_return_type(description: str, eager: bool = False) -> "ApiType":
         def t_re(pattern) -> Optional[str]:
             m = re.search(pattern, description, re.UNICODE)
             if m:
@@ -127,7 +139,7 @@ class ApiType(BaseModel):
         ):
             if t == "Messages":
                 t = "Message"  # misprint in docs
-            parsed = f"List['{t}']"
+            parsed = f"List[{t}]" if eager else f"List['{t}']"
         elif (
             (t := t_re(r"eturns a ([A-Z]\w+) object"))  # noqa
             or (t := t_re(r"success,[\w\s]+ ([A-Z]\w+)[\w\s]+is returned"))  # noqa
@@ -140,7 +152,7 @@ class ApiType(BaseModel):
             if t == "Int":
                 parsed = "int"
             else:
-                parsed = f"'{t}'"
+                parsed = f"{t}" if eager else f"'{t}'"
         else:
             parsed = "Any"
 
@@ -156,7 +168,7 @@ class ApiParam(BaseModel):
     optional: bool
 
     @staticmethod
-    def parse(row: Row) -> "ApiParam":
+    def parse(row: Row, eager: bool = False) -> "ApiParam":
         assert len(row) == 4
         if row[2] not in ["Yes", "Optional"]:
             raise ParseError(f"Can not parse param {row[0]}, {row[2]} should be 'Yes' or 'Optional'")
@@ -166,6 +178,7 @@ class ApiParam(BaseModel):
             api_type=ApiType.parse(
                 original_type=row[1],
                 optional=optional,
+                eager=eager,
             ),
             description=row[3],
             optional=optional,
@@ -182,8 +195,8 @@ class ApiMethod(BaseModel):
     def parse(el: ApiElement) -> "ApiMethod":
         return ApiMethod(
             name=el.title,
-            params=([ApiParam.parse(row) for row in el.table] if el.table is not None else []),
-            return_type=ApiType.parse_return_type(el.description),
+            params=([ApiParam.parse(row, eager=True) for row in el.table] if el.table is not None else []),
+            return_type=ApiType.parse_return_type(el.description, eager=True),
             description=el.description,
         )
 
